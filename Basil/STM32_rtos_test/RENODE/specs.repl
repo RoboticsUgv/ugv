@@ -1,0 +1,44 @@
+/* microcontroller specifications
+* since the current model "stm32h750vtb" doesn't exist 
+* we will use a modified version of another stm32 with the same memory map
+* clock frequencies are pron to change so keep that in mind
+* ram should also be changed to 128kb
+**/
+
+using "platforms/cpus/stm32h743.repl"
+
+nvic:
+    systickFrequency: 64_000_000
+
+dwt:
+    frequency: 64_000_000
+
+timer6:
+    frequency: 64_000_000
+
+
+// external components
+
+button1: Miscellaneous.Button @ gpioPortA 2
+    invert: true
+    -> gpioPortA@2
+button2: Miscellaneous.Button @ gpioPortA 3
+    invert: true
+    -> gpioPortA@3
+button3: Miscellaneous.Button @ gpioPortA 4
+    invert: true
+    -> gpioPortA@4
+
+led1: Miscellaneous.LED @ gpioPortA 5
+led2: Miscellaneous.LED @ gpioPortA 6
+led3: Miscellaneous.LED @ gpioPortA 7
+led_health: Miscellaneous.LED @ gpioPortA 8
+
+gpioPortA:
+    5 -> led1@0
+    6 -> led2@0
+    7 -> led3@0
+    8 -> led_health@0
+
+
+

@@ -1,0 +1,13 @@
+mach create "rtos"
+machine LoadPlatformDescription $ORIGIN/specs.repl
+sysbus LoadELF $ORIGIN/build.elf
+include @/home/basil/productive/embedded/STM32_rtos_test/RENODE/sim.py
+
+# cpu PerformanceInMips 20
+# emulation SetGlobalQuantum "0.001"
+
+start
+
+sysbus.gpioPortA.button1 Press
+sysbus.gpioPortA.button2 Press
+sysbus.gpioPortA.button3 Press

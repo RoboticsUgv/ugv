@@ -1,0 +1,3309 @@
+ARM GAS  /tmp/ccsCIWLP.s 			page 1
+
+
+   1              		.cpu cortex-m7
+   2              		.arch armv7e-m
+   3              		.fpu fpv5-d16
+   4              		.eabi_attribute 28, 1
+   5              		.eabi_attribute 20, 1
+   6              		.eabi_attribute 21, 1
+   7              		.eabi_attribute 23, 3
+   8              		.eabi_attribute 24, 1
+   9              		.eabi_attribute 25, 1
+  10              		.eabi_attribute 26, 1
+  11              		.eabi_attribute 30, 1
+  12              		.eabi_attribute 34, 1
+  13              		.eabi_attribute 18, 4
+  14              		.file	"stm32h7xx_hal_dma_ex.c"
+  15              		.text
+  16              	.Ltext0:
+  17              		.cfi_sections	.debug_frame
+  18              		.file 1 "Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c"
+  19              		.section	.text.DMA_MultiBufferSetConfig,"ax",%progbits
+  20              		.align	1
+  21              		.syntax unified
+  22              		.thumb
+  23              		.thumb_func
+  25              	DMA_MultiBufferSetConfig:
+  26              	.LVL0:
+  27              	.LFB154:
+   1:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** /**
+   2:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   ******************************************************************************
+   3:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   * @file    stm32h7xx_hal_dma_ex.c
+   4:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   * @author  MCD Application Team
+   5:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   * @brief   DMA Extension HAL module driver
+   6:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   *          This file provides firmware functions to manage the following
+   7:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   *          functionalities of the DMA Extension peripheral:
+   8:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   *           + Extended features functions
+   9:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   *
+  10:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   @verbatim
+  11:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   ==============================================================================
+  12:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****                         ##### How to use this driver #####
+  13:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   ==============================================================================
+  14:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   [..]
+  15:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   The DMA Extension HAL driver can be used as follows:
+  16:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****    (+) Start a multi buffer transfer using the HAL_DMA_MultiBufferStart() function
+  17:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****        for polling mode or HAL_DMA_MultiBufferStart_IT() for interrupt mode.
+  18:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+  19:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****    (+) Configure the DMA_MUX Synchronization Block using HAL_DMAEx_ConfigMuxSync function.
+  20:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****    (+) Configure the DMA_MUX Request Generator Block using HAL_DMAEx_ConfigMuxRequestGenerator func
+  21:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****        Functions HAL_DMAEx_EnableMuxRequestGenerator and HAL_DMAEx_DisableMuxRequestGenerator can t
+  22:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****        to respectively enable/disable the request generator.
+  23:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+  24:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****    (+) To handle the DMAMUX Interrupts, the function  HAL_DMAEx_MUX_IRQHandler should be called fro
+  25:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****        the DMAMUX IRQ handler i.e DMAMUX1_OVR_IRQHandler or DMAMUX2_OVR_IRQHandler .
+  26:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****        As only one interrupt line is available for all DMAMUX channels and request generators , HAL
+  27:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****        called with, as parameter, the appropriate DMA handle as many as used DMAs in the user proje
+  28:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       (exception done if a given DMA is not using the DMAMUX SYNC block neither a request generator
+  29:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+  30:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****      -@-  In Memory-to-Memory transfer mode, Multi (Double) Buffer mode is not allowed.
+  31:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****      -@-  When Multi (Double) Buffer mode is enabled, the transfer is circular by default.
+ARM GAS  /tmp/ccsCIWLP.s 			page 2
+
+
+  32:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****      -@-  In Multi (Double) buffer mode, it is possible to update the base address for
+  33:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****           the AHB memory port on the fly (DMA_SxM0AR or DMA_SxM1AR) when the stream is enabled.
+  34:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****      -@-  Multi (Double) buffer mode is possible with DMA and BDMA instances.
+  35:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+  36:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   @endverbatim
+  37:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   ******************************************************************************
+  38:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   * @attention
+  39:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   *
+  40:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   * Copyright (c) 2017 STMicroelectronics.
+  41:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   * All rights reserved.
+  42:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   *
+  43:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   * This software is licensed under terms that can be found in the LICENSE file
+  44:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   * in the root directory of this software component.
+  45:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   * If no LICENSE file comes with this software, it is provided AS-IS.
+  46:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   *
+  47:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   ******************************************************************************
+  48:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   */
+  49:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+  50:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** /* Includes ------------------------------------------------------------------*/
+  51:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** #include "stm32h7xx_hal.h"
+  52:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+  53:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** /** @addtogroup STM32H7xx_HAL_Driver
+  54:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   * @{
+  55:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   */
+  56:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+  57:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** /** @defgroup DMAEx DMAEx
+  58:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   * @brief DMA Extended HAL module driver
+  59:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   * @{
+  60:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   */
+  61:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+  62:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** #ifdef HAL_DMA_MODULE_ENABLED
+  63:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+  64:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** /* Private types -------------------------------------------------------------*/
+  65:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** /* Private variables ---------------------------------------------------------*/
+  66:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** /* Private Constants ---------------------------------------------------------*/
+  67:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** /* Private macros ------------------------------------------------------------*/
+  68:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** /* Private functions ---------------------------------------------------------*/
+  69:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** /** @addtogroup DMAEx_Private_Functions
+  70:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   * @{
+  71:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   */
+  72:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+  73:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** static void DMA_MultiBufferSetConfig(DMA_HandleTypeDef *hdma, uint32_t SrcAddress, uint32_t DstAddr
+  74:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+  75:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** /**
+  76:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   * @}
+  77:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   */
+  78:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+  79:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** /* Exported functions ---------------------------------------------------------*/
+  80:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+  81:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** /** @addtogroup DMAEx_Exported_Functions
+  82:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   * @{
+  83:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   */
+  84:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+  85:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+  86:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** /** @addtogroup DMAEx_Exported_Functions_Group1
+  87:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   *
+  88:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** @verbatim
+ARM GAS  /tmp/ccsCIWLP.s 			page 3
+
+
+  89:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****  ===============================================================================
+  90:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****                 #####  Extended features functions  #####
+  91:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****  ===============================================================================
+  92:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     [..]  This section provides functions allowing to:
+  93:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       (+) Configure the source, destination address and data length and
+  94:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****           Start MultiBuffer DMA transfer
+  95:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       (+) Configure the source, destination address and data length and
+  96:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****           Start MultiBuffer DMA transfer with interrupt
+  97:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       (+) Change on the fly the memory0 or memory1 address.
+  98:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       (+) Configure the DMA_MUX Synchronization Block using HAL_DMAEx_ConfigMuxSync function.
+  99:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       (+) Configure the DMA_MUX Request Generator Block using HAL_DMAEx_ConfigMuxRequestGenerator f
+ 100:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       (+) Functions HAL_DMAEx_EnableMuxRequestGenerator and HAL_DMAEx_DisableMuxRequestGenerator ca
+ 101:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****           to respectively enable/disable the request generator.
+ 102:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       (+) Handle DMAMUX interrupts using HAL_DMAEx_MUX_IRQHandler : should be called from
+ 103:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****           the DMAMUX IRQ handler i.e DMAMUX1_OVR_IRQHandler or DMAMUX2_OVR_IRQHandler
+ 104:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 105:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** @endverbatim
+ 106:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   * @{
+ 107:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   */
+ 108:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 109:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 110:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** /**
+ 111:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   * @brief  Starts the multi_buffer DMA Transfer.
+ 112:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   * @param  hdma      : pointer to a DMA_HandleTypeDef structure that contains
+ 113:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   *                     the configuration information for the specified DMA Stream.
+ 114:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   * @param  SrcAddress: The source memory Buffer address
+ 115:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   * @param  DstAddress: The destination memory Buffer address
+ 116:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   * @param  SecondMemAddress: The second memory Buffer address in case of multi buffer Transfer
+ 117:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   * @param  DataLength: The length of data to be transferred from source to destination
+ 118:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   * @retval HAL status
+ 119:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   */
+ 120:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** HAL_StatusTypeDef HAL_DMAEx_MultiBufferStart(DMA_HandleTypeDef *hdma, uint32_t SrcAddress, uint32_t
+ 121:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** {
+ 122:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   HAL_StatusTypeDef status = HAL_OK;
+ 123:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   __IO uint32_t *ifcRegister_Base; /* DMA Stream Interrupt Clear register */
+ 124:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 125:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   /* Check the parameters */
+ 126:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   assert_param(IS_DMA_BUFFER_SIZE(DataLength));
+ 127:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   assert_param(IS_DMA_ALL_INSTANCE(hdma->Instance));
+ 128:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 129:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   /* Memory-to-memory transfer not supported in double buffering mode */
+ 130:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   if (hdma->Init.Direction == DMA_MEMORY_TO_MEMORY)
+ 131:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   {
+ 132:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     hdma->ErrorCode = HAL_DMA_ERROR_NOT_SUPPORTED;
+ 133:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     status = HAL_ERROR;
+ 134:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   }
+ 135:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   else
+ 136:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   {
+ 137:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     /* Process Locked */
+ 138:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     __HAL_LOCK(hdma);
+ 139:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 140:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     if(HAL_DMA_STATE_READY == hdma->State)
+ 141:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 142:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       /* Change DMA peripheral state */
+ 143:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       hdma->State = HAL_DMA_STATE_BUSY;
+ 144:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 145:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       /* Initialize the error code */
+ARM GAS  /tmp/ccsCIWLP.s 			page 4
+
+
+ 146:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       hdma->ErrorCode = HAL_DMA_ERROR_NONE;
+ 147:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 148:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       if(IS_DMA_STREAM_INSTANCE(hdma->Instance) != 0U) /* DMA1 or DMA2 instance */
+ 149:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       {
+ 150:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****         /* Enable the Double buffer mode */
+ 151:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****         ((DMA_Stream_TypeDef   *)hdma->Instance)->CR |= DMA_SxCR_DBM;
+ 152:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 153:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****         /* Configure DMA Stream destination address */
+ 154:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****         ((DMA_Stream_TypeDef   *)hdma->Instance)->M1AR = SecondMemAddress;
+ 155:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 156:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****         /* Calculate the interrupt clear flag register (IFCR) base address  */
+ 157:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****         ifcRegister_Base = (uint32_t *)((uint32_t)(hdma->StreamBaseAddress + 8U));
+ 158:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 159:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****         /* Clear all flags */
+ 160:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****         *ifcRegister_Base = 0x3FUL << (hdma->StreamIndex & 0x1FU);
+ 161:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       }
+ 162:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       else /* BDMA instance(s) */
+ 163:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       {
+ 164:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****         /* Enable the Double buffer mode */
+ 165:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****         ((BDMA_Channel_TypeDef   *)hdma->Instance)->CCR |= (BDMA_CCR_DBM | BDMA_CCR_CIRC);
+ 166:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 167:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****         /* Configure DMA Stream destination address */
+ 168:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****         ((BDMA_Channel_TypeDef   *)hdma->Instance)->CM1AR = SecondMemAddress;
+ 169:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 170:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****         /* Calculate the interrupt clear flag register (IFCR) base address  */
+ 171:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****         ifcRegister_Base = (uint32_t *)((uint32_t)(hdma->StreamBaseAddress + 4U));
+ 172:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 173:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****         /* Clear all flags */
+ 174:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****         *ifcRegister_Base = (BDMA_ISR_GIF0) << (hdma->StreamIndex & 0x1FU);
+ 175:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       }
+ 176:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 177:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       if(IS_DMA_DMAMUX_ALL_INSTANCE(hdma->Instance) != 0U) /* No DMAMUX available for BDMA1 */
+ 178:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       {
+ 179:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****         /* Configure the source, destination address and the data length */
+ 180:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****         DMA_MultiBufferSetConfig(hdma, SrcAddress, DstAddress, DataLength);
+ 181:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 182:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****         /* Clear the DMAMUX synchro overrun flag */
+ 183:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****         hdma->DMAmuxChannelStatus->CFR = hdma->DMAmuxChannelStatusMask;
+ 184:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 185:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****         if(hdma->DMAmuxRequestGen != 0U)
+ 186:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****         {
+ 187:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****           /* Clear the DMAMUX request generator overrun flag */
+ 188:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****           hdma->DMAmuxRequestGenStatus->RGCFR = hdma->DMAmuxRequestGenStatusMask;
+ 189:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****         }
+ 190:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       }
+ 191:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 192:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       /* Enable the peripheral */
+ 193:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       __HAL_DMA_ENABLE(hdma);
+ 194:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     }
+ 195:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     else
+ 196:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 197:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       /* Set the error code to busy */
+ 198:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       hdma->ErrorCode = HAL_DMA_ERROR_BUSY;
+ 199:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 200:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       /* Return error status */
+ 201:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       status = HAL_ERROR;
+ 202:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     }
+ARM GAS  /tmp/ccsCIWLP.s 			page 5
+
+
+ 203:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   }
+ 204:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   return status;
+ 205:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** }
+ 206:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 207:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** /**
+ 208:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   * @brief  Starts the multi_buffer DMA Transfer with interrupt enabled.
+ 209:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   * @param  hdma:       pointer to a DMA_HandleTypeDef structure that contains
+ 210:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   *                     the configuration information for the specified DMA Stream.
+ 211:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   * @param  SrcAddress: The source memory Buffer address
+ 212:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   * @param  DstAddress: The destination memory Buffer address
+ 213:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   * @param  SecondMemAddress: The second memory Buffer address in case of multi buffer Transfer
+ 214:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   * @param  DataLength: The length of data to be transferred from source to destination
+ 215:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   * @retval HAL status
+ 216:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   */
+ 217:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** HAL_StatusTypeDef HAL_DMAEx_MultiBufferStart_IT(DMA_HandleTypeDef *hdma, uint32_t SrcAddress, uint3
+ 218:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** {
+ 219:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   HAL_StatusTypeDef status = HAL_OK;
+ 220:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   __IO uint32_t *ifcRegister_Base; /* DMA Stream Interrupt Clear register */
+ 221:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 222:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   /* Check the parameters */
+ 223:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   assert_param(IS_DMA_BUFFER_SIZE(DataLength));
+ 224:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   assert_param(IS_DMA_ALL_INSTANCE(hdma->Instance));
+ 225:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 226:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   /* Memory-to-memory transfer not supported in double buffering mode */
+ 227:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   if(hdma->Init.Direction == DMA_MEMORY_TO_MEMORY)
+ 228:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   {
+ 229:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     hdma->ErrorCode = HAL_DMA_ERROR_NOT_SUPPORTED;
+ 230:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     return HAL_ERROR;
+ 231:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   }
+ 232:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 233:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   /* Process locked */
+ 234:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   __HAL_LOCK(hdma);
+ 235:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 236:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   if(HAL_DMA_STATE_READY == hdma->State)
+ 237:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   {
+ 238:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     /* Change DMA peripheral state */
+ 239:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     hdma->State = HAL_DMA_STATE_BUSY;
+ 240:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 241:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     /* Initialize the error code */
+ 242:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     hdma->ErrorCode = HAL_DMA_ERROR_NONE;
+ 243:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 244:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     if(IS_DMA_STREAM_INSTANCE(hdma->Instance) != 0U) /* DMA1 or DMA2 instance */
+ 245:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 246:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       /* Enable the Double buffer mode */
+ 247:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       ((DMA_Stream_TypeDef   *)hdma->Instance)->CR |= DMA_SxCR_DBM;
+ 248:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 249:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       /* Configure DMA Stream destination address */
+ 250:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       ((DMA_Stream_TypeDef   *)hdma->Instance)->M1AR = SecondMemAddress;
+ 251:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 252:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       /* Calculate the interrupt clear flag register (IFCR) base address  */
+ 253:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       ifcRegister_Base = (uint32_t *)((uint32_t)(hdma->StreamBaseAddress + 8U));
+ 254:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 255:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       /* Clear all flags */
+ 256:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       *ifcRegister_Base = 0x3FUL << (hdma->StreamIndex & 0x1FU);
+ 257:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     }
+ 258:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     else /* BDMA instance(s) */
+ 259:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ARM GAS  /tmp/ccsCIWLP.s 			page 6
+
+
+ 260:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       /* Enable the Double buffer mode */
+ 261:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       ((BDMA_Channel_TypeDef   *)hdma->Instance)->CCR |= (BDMA_CCR_DBM | BDMA_CCR_CIRC);
+ 262:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 263:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       /* Configure DMA Stream destination address */
+ 264:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       ((BDMA_Channel_TypeDef   *)hdma->Instance)->CM1AR = SecondMemAddress;
+ 265:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 266:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       /* Calculate the interrupt clear flag register (IFCR) base address  */
+ 267:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       ifcRegister_Base = (uint32_t *)((uint32_t)(hdma->StreamBaseAddress + 4U));
+ 268:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 269:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       /* Clear all flags */
+ 270:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       *ifcRegister_Base = (BDMA_ISR_GIF0) << (hdma->StreamIndex & 0x1FU);
+ 271:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     }
+ 272:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 273:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     /* Configure the source, destination address and the data length */
+ 274:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     DMA_MultiBufferSetConfig(hdma, SrcAddress, DstAddress, DataLength);
+ 275:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 276:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     if(IS_DMA_DMAMUX_ALL_INSTANCE(hdma->Instance) != 0U) /* No DMAMUX available for BDMA1 */
+ 277:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 278:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       /* Clear the DMAMUX synchro overrun flag */
+ 279:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       hdma->DMAmuxChannelStatus->CFR = hdma->DMAmuxChannelStatusMask;
+ 280:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 281:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       if(hdma->DMAmuxRequestGen != 0U)
+ 282:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       {
+ 283:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****         /* Clear the DMAMUX request generator overrun flag */
+ 284:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****         hdma->DMAmuxRequestGenStatus->RGCFR = hdma->DMAmuxRequestGenStatusMask;
+ 285:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       }
+ 286:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     }
+ 287:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 288:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     if(IS_DMA_STREAM_INSTANCE(hdma->Instance) != 0U) /* DMA1 or DMA2 instance */
+ 289:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 290:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       /* Enable Common interrupts*/
+ 291:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       MODIFY_REG(((DMA_Stream_TypeDef   *)hdma->Instance)->CR, (DMA_IT_TC | DMA_IT_TE | DMA_IT_DME 
+ 292:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       ((DMA_Stream_TypeDef   *)hdma->Instance)->FCR |= DMA_IT_FE;
+ 293:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 294:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       if((hdma->XferHalfCpltCallback != NULL) || (hdma->XferM1HalfCpltCallback != NULL))
+ 295:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       {
+ 296:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****         /*Enable Half Transfer IT if corresponding Callback is set*/
+ 297:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****         ((DMA_Stream_TypeDef   *)hdma->Instance)->CR  |= DMA_IT_HT;
+ 298:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       }
+ 299:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     }
+ 300:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     else /* BDMA instance(s) */
+ 301:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 302:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       /* Enable Common interrupts*/
+ 303:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       MODIFY_REG(((BDMA_Channel_TypeDef   *)hdma->Instance)->CCR, (BDMA_CCR_TCIE | BDMA_CCR_HTIE | 
+ 304:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 305:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       if((hdma->XferHalfCpltCallback != NULL) || (hdma->XferM1HalfCpltCallback != NULL))
+ 306:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       {
+ 307:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****         /*Enable Half Transfer IT if corresponding Callback is set*/
+ 308:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****         ((BDMA_Channel_TypeDef   *)hdma->Instance)->CCR  |= BDMA_CCR_HTIE;
+ 309:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       }
+ 310:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     }
+ 311:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 312:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     if(IS_DMA_DMAMUX_ALL_INSTANCE(hdma->Instance) != 0U) /* No DMAMUX available for BDMA1 */
+ 313:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 314:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       /* Check if DMAMUX Synchronization is enabled*/
+ 315:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       if((hdma->DMAmuxChannel->CCR & DMAMUX_CxCR_SE) != 0U)
+ 316:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       {
+ARM GAS  /tmp/ccsCIWLP.s 			page 7
+
+
+ 317:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****         /* Enable DMAMUX sync overrun IT*/
+ 318:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****         hdma->DMAmuxChannel->CCR |= DMAMUX_CxCR_SOIE;
+ 319:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       }
+ 320:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 321:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       if(hdma->DMAmuxRequestGen != 0U)
+ 322:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       {
+ 323:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****         /* if using DMAMUX request generator, enable the DMAMUX request generator overrun IT*/
+ 324:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****         /* enable the request gen overrun IT*/
+ 325:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****         hdma->DMAmuxRequestGen->RGCR |= DMAMUX_RGxCR_OIE;
+ 326:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       }
+ 327:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     }
+ 328:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 329:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     /* Enable the peripheral */
+ 330:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     __HAL_DMA_ENABLE(hdma);
+ 331:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   }
+ 332:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   else
+ 333:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   {
+ 334:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     /* Set the error code to busy */
+ 335:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     hdma->ErrorCode = HAL_DMA_ERROR_BUSY;
+ 336:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 337:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     /* Return error status */
+ 338:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     status = HAL_ERROR;
+ 339:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   }
+ 340:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   return status;
+ 341:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** }
+ 342:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 343:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** /**
+ 344:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   * @brief  Change the memory0 or memory1 address on the fly.
+ 345:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   * @param  hdma:       pointer to a DMA_HandleTypeDef structure that contains
+ 346:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   *                     the configuration information for the specified DMA Stream.
+ 347:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   * @param  Address:    The new address
+ 348:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   * @param  memory:     the memory to be changed, This parameter can be one of
+ 349:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   *                     the following values:
+ 350:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   *                      MEMORY0 /
+ 351:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   *                      MEMORY1
+ 352:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   * @note   The MEMORY0 address can be changed only when the current transfer use
+ 353:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   *         MEMORY1 and the MEMORY1 address can be changed only when the current
+ 354:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   *         transfer use MEMORY0.
+ 355:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   * @retval HAL status
+ 356:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   */
+ 357:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** HAL_StatusTypeDef HAL_DMAEx_ChangeMemory(DMA_HandleTypeDef *hdma, uint32_t Address, HAL_DMA_MemoryT
+ 358:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** {
+ 359:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   if(IS_DMA_STREAM_INSTANCE(hdma->Instance) != 0U) /* DMA1 or DMA2 instance */
+ 360:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   {
+ 361:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     if(memory == MEMORY0)
+ 362:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 363:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       /* change the memory0 address */
+ 364:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       ((DMA_Stream_TypeDef   *)hdma->Instance)->M0AR = Address;
+ 365:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     }
+ 366:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     else
+ 367:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 368:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       /* change the memory1 address */
+ 369:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       ((DMA_Stream_TypeDef   *)hdma->Instance)->M1AR = Address;
+ 370:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     }
+ 371:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   }
+ 372:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   else /* BDMA instance(s) */
+ 373:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   {
+ARM GAS  /tmp/ccsCIWLP.s 			page 8
+
+
+ 374:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     if(memory == MEMORY0)
+ 375:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 376:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       /* change the memory0 address */
+ 377:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       ((BDMA_Channel_TypeDef   *)hdma->Instance)->CM0AR = Address;
+ 378:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     }
+ 379:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     else
+ 380:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 381:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       /* change the memory1 address */
+ 382:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       ((BDMA_Channel_TypeDef   *)hdma->Instance)->CM1AR = Address;
+ 383:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     }
+ 384:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   }
+ 385:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 386:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   return HAL_OK;
+ 387:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** }
+ 388:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 389:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** /**
+ 390:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   * @brief  Configure the DMAMUX synchronization parameters for a given DMA stream (instance).
+ 391:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   * @param  hdma:       pointer to a DMA_HandleTypeDef structure that contains
+ 392:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   *                     the configuration information for the specified DMA Stream.
+ 393:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   * @param  pSyncConfig : pointer to HAL_DMA_MuxSyncConfigTypeDef : contains the DMAMUX synchroniza
+ 394:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   * @retval HAL status
+ 395:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   */
+ 396:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** HAL_StatusTypeDef HAL_DMAEx_ConfigMuxSync(DMA_HandleTypeDef *hdma, const HAL_DMA_MuxSyncConfigTypeD
+ 397:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** {
+ 398:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   uint32_t syncSignalID = 0;
+ 399:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   uint32_t syncPolarity = 0;
+ 400:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 401:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   /* Check the parameters */
+ 402:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   assert_param(IS_DMA_DMAMUX_ALL_INSTANCE(hdma->Instance));
+ 403:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   assert_param(IS_DMAMUX_SYNC_STATE(pSyncConfig->SyncEnable));
+ 404:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   assert_param(IS_DMAMUX_SYNC_EVENT(pSyncConfig->EventEnable));
+ 405:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   assert_param(IS_DMAMUX_SYNC_REQUEST_NUMBER(pSyncConfig->RequestNumber));
+ 406:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 407:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   if(pSyncConfig->SyncEnable == ENABLE)
+ 408:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   {
+ 409:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     assert_param(IS_DMAMUX_SYNC_POLARITY(pSyncConfig->SyncPolarity));
+ 410:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 411:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     if(IS_DMA_STREAM_INSTANCE(hdma->Instance) != 0U) /* DMA1 or DMA2 instance */
+ 412:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 413:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       assert_param(IS_DMA_DMAMUX_SYNC_SIGNAL_ID(pSyncConfig->SyncSignalID));
+ 414:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     }
+ 415:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     else
+ 416:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 417:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       assert_param(IS_BDMA_DMAMUX_SYNC_SIGNAL_ID(pSyncConfig->SyncSignalID));
+ 418:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     }
+ 419:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     syncSignalID = pSyncConfig->SyncSignalID;
+ 420:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     syncPolarity = pSyncConfig->SyncPolarity;
+ 421:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   }
+ 422:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 423:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   /*Check if the DMA state is ready */
+ 424:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   if(hdma->State == HAL_DMA_STATE_READY)
+ 425:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   {
+ 426:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     /* Process Locked */
+ 427:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     __HAL_LOCK(hdma);
+ 428:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 429:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     /* Disable the synchronization and event generation before applying a new config */
+ 430:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     CLEAR_BIT(hdma->DMAmuxChannel->CCR,(DMAMUX_CxCR_SE | DMAMUX_CxCR_EGE));
+ARM GAS  /tmp/ccsCIWLP.s 			page 9
+
+
+ 431:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 432:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     /* Set the new synchronization parameters (and keep the request ID filled during the Init)*/
+ 433:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     MODIFY_REG( hdma->DMAmuxChannel->CCR, \
+ 434:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****                (~DMAMUX_CxCR_DMAREQ_ID) , \
+ 435:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****                (syncSignalID << DMAMUX_CxCR_SYNC_ID_Pos)       | \
+ 436:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****                ((pSyncConfig->RequestNumber - 1U) << DMAMUX_CxCR_NBREQ_Pos) | \
+ 437:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****                syncPolarity | ((uint32_t)pSyncConfig->SyncEnable << DMAMUX_CxCR_SE_Pos)    | \
+ 438:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****                ((uint32_t)pSyncConfig->EventEnable << DMAMUX_CxCR_EGE_Pos));
+ 439:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 440:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       /* Process Locked */
+ 441:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     __HAL_UNLOCK(hdma);
+ 442:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 443:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     return HAL_OK;
+ 444:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   }
+ 445:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   else
+ 446:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   {
+ 447:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     /* Set the error code to busy */
+ 448:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     hdma->ErrorCode = HAL_DMA_ERROR_BUSY;
+ 449:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 450:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     /* Return error status */
+ 451:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     return HAL_ERROR;
+ 452:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   }
+ 453:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** }
+ 454:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 455:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** /**
+ 456:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   * @brief  Configure the DMAMUX request generator block used by the given DMA stream (instance).
+ 457:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   * @param  hdma:       pointer to a DMA_HandleTypeDef structure that contains
+ 458:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   *                     the configuration information for the specified DMA Stream.
+ 459:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   * @param  pRequestGeneratorConfig : pointer to HAL_DMA_MuxRequestGeneratorConfigTypeDef :
+ 460:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   *         contains the request generator parameters.
+ 461:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   *
+ 462:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   * @retval HAL status
+ 463:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   */
+ 464:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** HAL_StatusTypeDef HAL_DMAEx_ConfigMuxRequestGenerator (DMA_HandleTypeDef *hdma, const HAL_DMA_MuxRe
+ 465:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** {
+ 466:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   HAL_StatusTypeDef status;
+ 467:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   HAL_DMA_StateTypeDef temp_state = hdma->State;
+ 468:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 469:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   /* Check the parameters */
+ 470:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   assert_param(IS_DMA_DMAMUX_ALL_INSTANCE(hdma->Instance));
+ 471:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 472:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   if(IS_DMA_STREAM_INSTANCE(hdma->Instance) != 0U) /* DMA1 or DMA2 instance */
+ 473:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   {
+ 474:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     assert_param(IS_DMA_DMAMUX_REQUEST_GEN_SIGNAL_ID(pRequestGeneratorConfig->SignalID));
+ 475:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   }
+ 476:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   else
+ 477:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   {
+ 478:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     assert_param(IS_BDMA_DMAMUX_REQUEST_GEN_SIGNAL_ID(pRequestGeneratorConfig->SignalID));
+ 479:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   }
+ 480:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 481:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 482:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   assert_param(IS_DMAMUX_REQUEST_GEN_POLARITY(pRequestGeneratorConfig->Polarity));
+ 483:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   assert_param(IS_DMAMUX_REQUEST_GEN_REQUEST_NUMBER(pRequestGeneratorConfig->RequestNumber));
+ 484:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 485:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   /* check if the DMA state is ready
+ 486:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****      and DMA is using a DMAMUX request generator block
+ 487:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   */
+ARM GAS  /tmp/ccsCIWLP.s 			page 10
+
+
+ 488:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   if(hdma->DMAmuxRequestGen == 0U)
+ 489:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   {
+ 490:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     /* Set the error code to busy */
+ 491:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     hdma->ErrorCode = HAL_DMA_ERROR_PARAM;
+ 492:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 493:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     /* error status */
+ 494:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     status = HAL_ERROR;
+ 495:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   }
+ 496:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   else if(((hdma->DMAmuxRequestGen->RGCR & DMAMUX_RGxCR_GE) == 0U) && (temp_state == HAL_DMA_STATE_
+ 497:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   {
+ 498:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     /* RequestGenerator must be disable prior to the configuration i.e GE bit is 0 */
+ 499:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 500:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     /* Process Locked */
+ 501:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     __HAL_LOCK(hdma);
+ 502:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 503:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     /* Set the request generator new parameters */
+ 504:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     hdma->DMAmuxRequestGen->RGCR = pRequestGeneratorConfig->SignalID | \
+ 505:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****                                   ((pRequestGeneratorConfig->RequestNumber - 1U) << DMAMUX_RGxCR_GN
+ 506:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****                                   pRequestGeneratorConfig->Polarity;
+ 507:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     /* Process Locked */
+ 508:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     __HAL_UNLOCK(hdma);
+ 509:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 510:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     return HAL_OK;
+ 511:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   }
+ 512:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   else
+ 513:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   {
+ 514:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     /* Set the error code to busy */
+ 515:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     hdma->ErrorCode = HAL_DMA_ERROR_BUSY;
+ 516:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 517:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     /* error status */
+ 518:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     status = HAL_ERROR;
+ 519:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   }
+ 520:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 521:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   return status;
+ 522:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** }
+ 523:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 524:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** /**
+ 525:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   * @brief  Enable the DMAMUX request generator block used by the given DMA stream (instance).
+ 526:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   * @param  hdma:       pointer to a DMA_HandleTypeDef structure that contains
+ 527:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   *                     the configuration information for the specified DMA Stream.
+ 528:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   * @retval HAL status
+ 529:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   */
+ 530:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** HAL_StatusTypeDef HAL_DMAEx_EnableMuxRequestGenerator (DMA_HandleTypeDef *hdma)
+ 531:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** {
+ 532:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   /* Check the parameters */
+ 533:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   assert_param(IS_DMA_DMAMUX_ALL_INSTANCE(hdma->Instance));
+ 534:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 535:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   /* check if the DMA state is ready
+ 536:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****      and DMA is using a DMAMUX request generator block */
+ 537:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   if((hdma->State != HAL_DMA_STATE_RESET) && (hdma->DMAmuxRequestGen != 0U))
+ 538:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   {
+ 539:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     /* Enable the request generator*/
+ 540:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     hdma->DMAmuxRequestGen->RGCR |= DMAMUX_RGxCR_GE;
+ 541:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 542:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****    return HAL_OK;
+ 543:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****  }
+ 544:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****  else
+ARM GAS  /tmp/ccsCIWLP.s 			page 11
+
+
+ 545:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****  {
+ 546:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****    return HAL_ERROR;
+ 547:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****  }
+ 548:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** }
+ 549:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 550:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** /**
+ 551:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   * @brief  Disable the DMAMUX request generator block used by the given DMA stream (instance).
+ 552:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   * @param  hdma:       pointer to a DMA_HandleTypeDef structure that contains
+ 553:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   *                     the configuration information for the specified DMA Stream.
+ 554:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   * @retval HAL status
+ 555:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   */
+ 556:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** HAL_StatusTypeDef HAL_DMAEx_DisableMuxRequestGenerator (DMA_HandleTypeDef *hdma)
+ 557:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** {
+ 558:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   /* Check the parameters */
+ 559:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   assert_param(IS_DMA_DMAMUX_ALL_INSTANCE(hdma->Instance));
+ 560:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 561:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   /* check if the DMA state is ready
+ 562:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****      and DMA is using a DMAMUX request generator block */
+ 563:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   if((hdma->State != HAL_DMA_STATE_RESET) && (hdma->DMAmuxRequestGen != 0U))
+ 564:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   {
+ 565:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     /* Disable the request generator*/
+ 566:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     hdma->DMAmuxRequestGen->RGCR &= ~DMAMUX_RGxCR_GE;
+ 567:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 568:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****    return HAL_OK;
+ 569:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****  }
+ 570:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****  else
+ 571:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****  {
+ 572:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****    return HAL_ERROR;
+ 573:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****  }
+ 574:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** }
+ 575:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 576:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** /**
+ 577:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   * @brief  Handles DMAMUX interrupt request.
+ 578:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   * @param  hdma: pointer to a DMA_HandleTypeDef structure that contains
+ 579:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   *               the configuration information for the specified DMA Stream.
+ 580:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   * @retval None
+ 581:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   */
+ 582:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** void HAL_DMAEx_MUX_IRQHandler(DMA_HandleTypeDef *hdma)
+ 583:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** {
+ 584:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   /* Check for DMAMUX Synchronization overrun */
+ 585:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   if((hdma->DMAmuxChannelStatus->CSR & hdma->DMAmuxChannelStatusMask) != 0U)
+ 586:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   {
+ 587:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     /* Disable the synchro overrun interrupt */
+ 588:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     hdma->DMAmuxChannel->CCR &= ~DMAMUX_CxCR_SOIE;
+ 589:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 590:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     /* Clear the DMAMUX synchro overrun flag */
+ 591:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     hdma->DMAmuxChannelStatus->CFR = hdma->DMAmuxChannelStatusMask;
+ 592:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 593:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     /* Update error code */
+ 594:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     hdma->ErrorCode |= HAL_DMA_ERROR_SYNC;
+ 595:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 596:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     if(hdma->XferErrorCallback != NULL)
+ 597:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 598:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       /* Transfer error callback */
+ 599:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       hdma->XferErrorCallback(hdma);
+ 600:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     }
+ 601:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   }
+ARM GAS  /tmp/ccsCIWLP.s 			page 12
+
+
+ 602:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 603:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   if(hdma->DMAmuxRequestGen != 0)
+ 604:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   {
+ 605:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****    /* if using a DMAMUX request generator block Check for DMAMUX request generator overrun */
+ 606:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     if((hdma->DMAmuxRequestGenStatus->RGSR & hdma->DMAmuxRequestGenStatusMask) != 0U)
+ 607:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 608:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       /* Disable the request gen overrun interrupt */
+ 609:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       hdma->DMAmuxRequestGen->RGCR &= ~DMAMUX_RGxCR_OIE;
+ 610:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 611:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       /* Clear the DMAMUX request generator overrun flag */
+ 612:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       hdma->DMAmuxRequestGenStatus->RGCFR = hdma->DMAmuxRequestGenStatusMask;
+ 613:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 614:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       /* Update error code */
+ 615:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       hdma->ErrorCode |= HAL_DMA_ERROR_REQGEN;
+ 616:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 617:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       if(hdma->XferErrorCallback != NULL)
+ 618:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       {
+ 619:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****         /* Transfer error callback */
+ 620:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****         hdma->XferErrorCallback(hdma);
+ 621:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       }
+ 622:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     }
+ 623:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   }
+ 624:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** }
+ 625:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 626:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 627:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** /**
+ 628:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   * @}
+ 629:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   */
+ 630:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 631:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** /**
+ 632:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   * @}
+ 633:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   */
+ 634:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 635:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** /** @addtogroup DMAEx_Private_Functions
+ 636:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   * @{
+ 637:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   */
+ 638:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 639:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** /**
+ 640:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   * @brief  Set the DMA Transfer parameter.
+ 641:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   * @param  hdma:       pointer to a DMA_HandleTypeDef structure that contains
+ 642:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   *                     the configuration information for the specified DMA Stream.
+ 643:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   * @param  SrcAddress: The source memory Buffer address
+ 644:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   * @param  DstAddress: The destination memory Buffer address
+ 645:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   * @param  DataLength: The length of data to be transferred from source to destination
+ 646:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   * @retval HAL status
+ 647:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   */
+ 648:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** static void DMA_MultiBufferSetConfig(DMA_HandleTypeDef *hdma, uint32_t SrcAddress, uint32_t DstAddr
+ 649:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** {
+  28              		.loc 1 649 1 view -0
+  29              		.cfi_startproc
+  30              		@ args = 0, pretend = 0, frame = 0
+  31              		@ frame_needed = 0, uses_anonymous_args = 0
+  32              		.loc 1 649 1 is_stmt 0 view .LVU1
+  33 0000 10B5     		push	{r4, lr}
+  34              		.cfi_def_cfa_offset 8
+  35              		.cfi_offset 4, -8
+  36              		.cfi_offset 14, -4
+ARM GAS  /tmp/ccsCIWLP.s 			page 13
+
+
+  37 0002 0C46     		mov	r4, r1
+  38 0004 9646     		mov	lr, r2
+  39 0006 9C46     		mov	ip, r3
+ 650:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   if(IS_DMA_STREAM_INSTANCE(hdma->Instance) != 0U) /* DMA1 or DMA2 instance */
+  40              		.loc 1 650 3 is_stmt 1 view .LVU2
+  41              		.loc 1 650 6 is_stmt 0 view .LVU3
+  42 0008 0368     		ldr	r3, [r0]
+  43              	.LVL1:
+  44              		.loc 1 650 6 view .LVU4
+  45 000a 2949     		ldr	r1, .L11
+  46              	.LVL2:
+  47              		.loc 1 650 6 view .LVU5
+  48 000c 294A     		ldr	r2, .L11+4
+  49              	.LVL3:
+  50              		.loc 1 650 6 view .LVU6
+  51 000e 9342     		cmp	r3, r2
+  52 0010 18BF     		it	ne
+  53 0012 8B42     		cmpne	r3, r1
+  54 0014 35D0     		beq	.L2
+  55              		.loc 1 650 6 discriminator 1 view .LVU7
+  56 0016 1832     		adds	r2, r2, #24
+  57 0018 9342     		cmp	r3, r2
+  58 001a 32D0     		beq	.L2
+  59              		.loc 1 650 6 discriminator 2 view .LVU8
+  60 001c 1832     		adds	r2, r2, #24
+  61 001e 9342     		cmp	r3, r2
+  62 0020 2FD0     		beq	.L2
+  63              		.loc 1 650 6 discriminator 3 view .LVU9
+  64 0022 1832     		adds	r2, r2, #24
+  65 0024 9342     		cmp	r3, r2
+  66 0026 2CD0     		beq	.L2
+  67              		.loc 1 650 6 discriminator 4 view .LVU10
+  68 0028 1832     		adds	r2, r2, #24
+  69 002a 9342     		cmp	r3, r2
+  70 002c 29D0     		beq	.L2
+  71              		.loc 1 650 6 discriminator 5 view .LVU11
+  72 002e 1832     		adds	r2, r2, #24
+  73 0030 9342     		cmp	r3, r2
+  74 0032 26D0     		beq	.L2
+  75              		.loc 1 650 6 discriminator 6 view .LVU12
+  76 0034 1832     		adds	r2, r2, #24
+  77 0036 9342     		cmp	r3, r2
+  78 0038 23D0     		beq	.L2
+  79              		.loc 1 650 6 discriminator 7 view .LVU13
+  80 003a 02F55672 		add	r2, r2, #856
+  81 003e 9342     		cmp	r3, r2
+  82 0040 1FD0     		beq	.L2
+  83              		.loc 1 650 6 discriminator 8 view .LVU14
+  84 0042 1832     		adds	r2, r2, #24
+  85 0044 9342     		cmp	r3, r2
+  86 0046 1CD0     		beq	.L2
+  87              		.loc 1 650 6 discriminator 9 view .LVU15
+  88 0048 1832     		adds	r2, r2, #24
+  89 004a 9342     		cmp	r3, r2
+  90 004c 19D0     		beq	.L2
+  91              		.loc 1 650 6 discriminator 10 view .LVU16
+  92 004e 1832     		adds	r2, r2, #24
+ARM GAS  /tmp/ccsCIWLP.s 			page 14
+
+
+  93 0050 9342     		cmp	r3, r2
+  94 0052 16D0     		beq	.L2
+  95              		.loc 1 650 6 discriminator 11 view .LVU17
+  96 0054 1832     		adds	r2, r2, #24
+  97 0056 9342     		cmp	r3, r2
+  98 0058 13D0     		beq	.L2
+  99              		.loc 1 650 6 discriminator 12 view .LVU18
+ 100 005a 1832     		adds	r2, r2, #24
+ 101 005c 9342     		cmp	r3, r2
+ 102 005e 10D0     		beq	.L2
+ 103              		.loc 1 650 6 discriminator 13 view .LVU19
+ 104 0060 1832     		adds	r2, r2, #24
+ 105 0062 9342     		cmp	r3, r2
+ 106 0064 0DD0     		beq	.L2
+ 107              		.loc 1 650 6 discriminator 14 view .LVU20
+ 108 0066 1832     		adds	r2, r2, #24
+ 109 0068 9342     		cmp	r3, r2
+ 110 006a 0AD0     		beq	.L2
+ 651:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   {
+ 652:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     /* Configure DMA Stream data length */
+ 653:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     ((DMA_Stream_TypeDef   *)hdma->Instance)->NDTR = DataLength;
+ 654:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 655:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     /* Peripheral to Memory */
+ 656:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     if((hdma->Init.Direction) == DMA_MEMORY_TO_PERIPH)
+ 657:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 658:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       /* Configure DMA Stream destination address */
+ 659:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       ((DMA_Stream_TypeDef   *)hdma->Instance)->PAR = DstAddress;
+ 660:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 661:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       /* Configure DMA Stream source address */
+ 662:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       ((DMA_Stream_TypeDef   *)hdma->Instance)->M0AR = SrcAddress;
+ 663:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     }
+ 664:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     /* Memory to Peripheral */
+ 665:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     else
+ 666:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 667:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       /* Configure DMA Stream source address */
+ 668:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       ((DMA_Stream_TypeDef   *)hdma->Instance)->PAR = SrcAddress;
+ 669:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 670:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       /* Configure DMA Stream destination address */
+ 671:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       ((DMA_Stream_TypeDef   *)hdma->Instance)->M0AR = DstAddress;
+ 672:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     }
+ 673:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   }
+ 674:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   else /* BDMA instance(s) */
+ 675:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   {
+ 676:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     /* Configure DMA Stream data length */
+ 677:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     ((BDMA_Channel_TypeDef   *)hdma->Instance)->CNDTR = DataLength;
+ 111              		.loc 1 677 5 is_stmt 1 view .LVU21
+ 112              		.loc 1 677 55 is_stmt 0 view .LVU22
+ 113 006c C3F804C0 		str	ip, [r3, #4]
+ 678:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 679:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     /* Peripheral to Memory */
+ 680:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     if((hdma->Init.Direction) == DMA_MEMORY_TO_PERIPH)
+ 114              		.loc 1 680 5 is_stmt 1 view .LVU23
+ 115              		.loc 1 680 19 is_stmt 0 view .LVU24
+ 116 0070 8368     		ldr	r3, [r0, #8]
+ 117              		.loc 1 680 7 view .LVU25
+ 118 0072 402B     		cmp	r3, #64
+ 119 0074 16D0     		beq	.L9
+ARM GAS  /tmp/ccsCIWLP.s 			page 15
+
+
+ 681:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 682:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       /* Configure DMA Stream destination address */
+ 683:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       ((BDMA_Channel_TypeDef   *)hdma->Instance)->CPAR = DstAddress;
+ 684:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 685:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       /* Configure DMA Stream source address */
+ 686:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       ((BDMA_Channel_TypeDef   *)hdma->Instance)->CM0AR = SrcAddress;
+ 687:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     }
+ 688:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     /* Memory to Peripheral */
+ 689:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     else
+ 690:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 691:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       /* Configure DMA Stream source address */
+ 692:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       ((BDMA_Channel_TypeDef   *)hdma->Instance)->CPAR = SrcAddress;
+ 120              		.loc 1 692 7 is_stmt 1 view .LVU26
+ 121              		.loc 1 692 38 is_stmt 0 view .LVU27
+ 122 0076 0368     		ldr	r3, [r0]
+ 123              		.loc 1 692 56 view .LVU28
+ 124 0078 9C60     		str	r4, [r3, #8]
+ 693:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 694:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       /* Configure DMA Stream destination address */
+ 695:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       ((BDMA_Channel_TypeDef   *)hdma->Instance)->CM0AR = DstAddress;
+ 125              		.loc 1 695 7 is_stmt 1 view .LVU29
+ 126              		.loc 1 695 38 is_stmt 0 view .LVU30
+ 127 007a 0368     		ldr	r3, [r0]
+ 128              		.loc 1 695 57 view .LVU31
+ 129 007c C3F80CE0 		str	lr, [r3, #12]
+ 696:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     }
+ 697:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   }
+ 698:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** }
+ 130              		.loc 1 698 1 view .LVU32
+ 131 0080 09E0     		b	.L1
+ 132              	.L2:
+ 653:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 133              		.loc 1 653 5 is_stmt 1 view .LVU33
+ 653:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 134              		.loc 1 653 52 is_stmt 0 view .LVU34
+ 135 0082 C3F804C0 		str	ip, [r3, #4]
+ 656:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 136              		.loc 1 656 5 is_stmt 1 view .LVU35
+ 656:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 137              		.loc 1 656 19 is_stmt 0 view .LVU36
+ 138 0086 8368     		ldr	r3, [r0, #8]
+ 656:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 139              		.loc 1 656 7 view .LVU37
+ 140 0088 402B     		cmp	r3, #64
+ 141 008a 05D0     		beq	.L10
+ 668:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 142              		.loc 1 668 7 is_stmt 1 view .LVU38
+ 668:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 143              		.loc 1 668 36 is_stmt 0 view .LVU39
+ 144 008c 0368     		ldr	r3, [r0]
+ 668:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 145              		.loc 1 668 53 view .LVU40
+ 146 008e 9C60     		str	r4, [r3, #8]
+ 671:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     }
+ 147              		.loc 1 671 7 is_stmt 1 view .LVU41
+ 671:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     }
+ 148              		.loc 1 671 36 is_stmt 0 view .LVU42
+ARM GAS  /tmp/ccsCIWLP.s 			page 16
+
+
+ 149 0090 0368     		ldr	r3, [r0]
+ 671:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     }
+ 150              		.loc 1 671 54 view .LVU43
+ 151 0092 C3F80CE0 		str	lr, [r3, #12]
+ 152              	.L1:
+ 153              		.loc 1 698 1 view .LVU44
+ 154 0096 10BD     		pop	{r4, pc}
+ 155              	.LVL4:
+ 156              	.L10:
+ 659:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 157              		.loc 1 659 7 is_stmt 1 view .LVU45
+ 659:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 158              		.loc 1 659 36 is_stmt 0 view .LVU46
+ 159 0098 0368     		ldr	r3, [r0]
+ 659:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 160              		.loc 1 659 53 view .LVU47
+ 161 009a C3F808E0 		str	lr, [r3, #8]
+ 662:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     }
+ 162              		.loc 1 662 7 is_stmt 1 view .LVU48
+ 662:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     }
+ 163              		.loc 1 662 36 is_stmt 0 view .LVU49
+ 164 009e 0368     		ldr	r3, [r0]
+ 662:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     }
+ 165              		.loc 1 662 54 view .LVU50
+ 166 00a0 DC60     		str	r4, [r3, #12]
+ 167 00a2 F8E7     		b	.L1
+ 168              	.L9:
+ 683:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 169              		.loc 1 683 7 is_stmt 1 view .LVU51
+ 683:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 170              		.loc 1 683 38 is_stmt 0 view .LVU52
+ 171 00a4 0368     		ldr	r3, [r0]
+ 683:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 172              		.loc 1 683 56 view .LVU53
+ 173 00a6 C3F808E0 		str	lr, [r3, #8]
+ 686:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     }
+ 174              		.loc 1 686 7 is_stmt 1 view .LVU54
+ 686:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     }
+ 175              		.loc 1 686 38 is_stmt 0 view .LVU55
+ 176 00aa 0368     		ldr	r3, [r0]
+ 686:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     }
+ 177              		.loc 1 686 57 view .LVU56
+ 178 00ac DC60     		str	r4, [r3, #12]
+ 179 00ae F2E7     		b	.L1
+ 180              	.L12:
+ 181              		.align	2
+ 182              	.L11:
+ 183 00b0 10000240 		.word	1073872912
+ 184 00b4 28000240 		.word	1073872936
+ 185              		.cfi_endproc
+ 186              	.LFE154:
+ 188              		.section	.text.HAL_DMAEx_MultiBufferStart,"ax",%progbits
+ 189              		.align	1
+ 190              		.global	HAL_DMAEx_MultiBufferStart
+ 191              		.syntax unified
+ 192              		.thumb
+ 193              		.thumb_func
+ARM GAS  /tmp/ccsCIWLP.s 			page 17
+
+
+ 195              	HAL_DMAEx_MultiBufferStart:
+ 196              	.LVL5:
+ 197              	.LFB146:
+ 121:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   HAL_StatusTypeDef status = HAL_OK;
+ 198              		.loc 1 121 1 is_stmt 1 view -0
+ 199              		.cfi_startproc
+ 200              		@ args = 4, pretend = 0, frame = 0
+ 201              		@ frame_needed = 0, uses_anonymous_args = 0
+ 121:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   HAL_StatusTypeDef status = HAL_OK;
+ 202              		.loc 1 121 1 is_stmt 0 view .LVU58
+ 203 0000 10B5     		push	{r4, lr}
+ 204              		.cfi_def_cfa_offset 8
+ 205              		.cfi_offset 4, -8
+ 206              		.cfi_offset 14, -4
+ 207 0002 0446     		mov	r4, r0
+ 122:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   __IO uint32_t *ifcRegister_Base; /* DMA Stream Interrupt Clear register */
+ 208              		.loc 1 122 3 is_stmt 1 view .LVU59
+ 209              	.LVL6:
+ 123:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 210              		.loc 1 123 3 view .LVU60
+ 126:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   assert_param(IS_DMA_ALL_INSTANCE(hdma->Instance));
+ 211              		.loc 1 126 3 view .LVU61
+ 127:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 212              		.loc 1 127 3 view .LVU62
+ 130:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   {
+ 213              		.loc 1 130 3 view .LVU63
+ 130:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   {
+ 214              		.loc 1 130 17 is_stmt 0 view .LVU64
+ 215 0004 8068     		ldr	r0, [r0, #8]
+ 216              	.LVL7:
+ 130:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   {
+ 217              		.loc 1 130 6 view .LVU65
+ 218 0006 8028     		cmp	r0, #128
+ 219 0008 10D0     		beq	.L27
+ 138:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 220              		.loc 1 138 5 is_stmt 1 view .LVU66
+ 138:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 221              		.loc 1 138 5 view .LVU67
+ 222 000a 94F83400 		ldrb	r0, [r4, #52]	@ zero_extendqisi2
+ 223 000e 0128     		cmp	r0, #1
+ 224 0010 00F00B81 		beq	.L25
+ 138:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 225              		.loc 1 138 5 discriminator 2 view .LVU68
+ 226 0014 0120     		movs	r0, #1
+ 227 0016 84F83400 		strb	r0, [r4, #52]
+ 138:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 228              		.loc 1 138 5 discriminator 2 view .LVU69
+ 140:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 229              		.loc 1 140 5 view .LVU70
+ 140:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 230              		.loc 1 140 35 is_stmt 0 view .LVU71
+ 231 001a 94F83500 		ldrb	r0, [r4, #53]	@ zero_extendqisi2
+ 140:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 232              		.loc 1 140 7 view .LVU72
+ 233 001e 0128     		cmp	r0, #1
+ 234 0020 08D0     		beq	.L28
+ 198:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ARM GAS  /tmp/ccsCIWLP.s 			page 18
+
+
+ 235              		.loc 1 198 7 is_stmt 1 view .LVU73
+ 198:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 236              		.loc 1 198 23 is_stmt 0 view .LVU74
+ 237 0022 4FF40063 		mov	r3, #2048
+ 238              	.LVL8:
+ 198:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 239              		.loc 1 198 23 view .LVU75
+ 240 0026 6365     		str	r3, [r4, #84]
+ 201:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     }
+ 241              		.loc 1 201 7 is_stmt 1 view .LVU76
+ 242              	.LVL9:
+ 243              	.L24:
+ 133:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   }
+ 244              		.loc 1 133 12 is_stmt 0 view .LVU77
+ 245 0028 0120     		movs	r0, #1
+ 246              	.LVL10:
+ 247              	.L15:
+ 205:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 248              		.loc 1 205 1 view .LVU78
+ 249 002a 10BD     		pop	{r4, pc}
+ 250              	.LVL11:
+ 251              	.L27:
+ 132:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     status = HAL_ERROR;
+ 252              		.loc 1 132 5 is_stmt 1 view .LVU79
+ 132:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     status = HAL_ERROR;
+ 253              		.loc 1 132 21 is_stmt 0 view .LVU80
+ 254 002c 4FF48073 		mov	r3, #256
+ 255              	.LVL12:
+ 132:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     status = HAL_ERROR;
+ 256              		.loc 1 132 21 view .LVU81
+ 257 0030 6365     		str	r3, [r4, #84]
+ 133:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   }
+ 258              		.loc 1 133 5 is_stmt 1 view .LVU82
+ 259              	.LVL13:
+ 133:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   }
+ 260              		.loc 1 133 5 is_stmt 0 view .LVU83
+ 261 0032 F9E7     		b	.L24
+ 262              	.LVL14:
+ 263              	.L28:
+ 143:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 264              		.loc 1 143 7 is_stmt 1 view .LVU84
+ 143:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 265              		.loc 1 143 19 is_stmt 0 view .LVU85
+ 266 0034 0220     		movs	r0, #2
+ 267 0036 84F83500 		strb	r0, [r4, #53]
+ 146:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 268              		.loc 1 146 7 is_stmt 1 view .LVU86
+ 146:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 269              		.loc 1 146 23 is_stmt 0 view .LVU87
+ 270 003a 0020     		movs	r0, #0
+ 271 003c 6065     		str	r0, [r4, #84]
+ 148:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       {
+ 272              		.loc 1 148 7 is_stmt 1 view .LVU88
+ 148:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       {
+ 273              		.loc 1 148 10 is_stmt 0 view .LVU89
+ 274 003e 2068     		ldr	r0, [r4]
+ 275 0040 DFF8F4E1 		ldr	lr, .L29+8
+ARM GAS  /tmp/ccsCIWLP.s 			page 19
+
+
+ 276 0044 DFF8E8C1 		ldr	ip, .L29
+ 277 0048 6045     		cmp	r0, ip
+ 278 004a 18BF     		it	ne
+ 279 004c 7045     		cmpne	r0, lr
+ 280 004e 49D0     		beq	.L17
+ 148:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       {
+ 281              		.loc 1 148 10 discriminator 1 view .LVU90
+ 282 0050 0CF1180C 		add	ip, ip, #24
+ 283 0054 6045     		cmp	r0, ip
+ 284 0056 45D0     		beq	.L17
+ 148:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       {
+ 285              		.loc 1 148 10 discriminator 2 view .LVU91
+ 286 0058 0CF1180C 		add	ip, ip, #24
+ 287 005c 6045     		cmp	r0, ip
+ 288 005e 41D0     		beq	.L17
+ 148:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       {
+ 289              		.loc 1 148 10 discriminator 3 view .LVU92
+ 290 0060 0CF1180C 		add	ip, ip, #24
+ 291 0064 6045     		cmp	r0, ip
+ 292 0066 3DD0     		beq	.L17
+ 148:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       {
+ 293              		.loc 1 148 10 discriminator 4 view .LVU93
+ 294 0068 0CF1180C 		add	ip, ip, #24
+ 295 006c 6045     		cmp	r0, ip
+ 296 006e 39D0     		beq	.L17
+ 148:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       {
+ 297              		.loc 1 148 10 discriminator 5 view .LVU94
+ 298 0070 0CF1180C 		add	ip, ip, #24
+ 299 0074 6045     		cmp	r0, ip
+ 300 0076 35D0     		beq	.L17
+ 148:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       {
+ 301              		.loc 1 148 10 discriminator 6 view .LVU95
+ 302 0078 0CF1180C 		add	ip, ip, #24
+ 303 007c 6045     		cmp	r0, ip
+ 304 007e 31D0     		beq	.L17
+ 148:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       {
+ 305              		.loc 1 148 10 discriminator 7 view .LVU96
+ 306 0080 0CF5567C 		add	ip, ip, #856
+ 307 0084 6045     		cmp	r0, ip
+ 308 0086 2DD0     		beq	.L17
+ 148:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       {
+ 309              		.loc 1 148 10 discriminator 8 view .LVU97
+ 310 0088 0CF1180C 		add	ip, ip, #24
+ 311 008c 6045     		cmp	r0, ip
+ 312 008e 29D0     		beq	.L17
+ 148:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       {
+ 313              		.loc 1 148 10 discriminator 9 view .LVU98
+ 314 0090 0CF1180C 		add	ip, ip, #24
+ 315 0094 6045     		cmp	r0, ip
+ 316 0096 25D0     		beq	.L17
+ 148:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       {
+ 317              		.loc 1 148 10 discriminator 10 view .LVU99
+ 318 0098 0CF1180C 		add	ip, ip, #24
+ 319 009c 6045     		cmp	r0, ip
+ 320 009e 21D0     		beq	.L17
+ 148:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       {
+ 321              		.loc 1 148 10 discriminator 11 view .LVU100
+ARM GAS  /tmp/ccsCIWLP.s 			page 20
+
+
+ 322 00a0 0CF1180C 		add	ip, ip, #24
+ 323 00a4 6045     		cmp	r0, ip
+ 324 00a6 1DD0     		beq	.L17
+ 148:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       {
+ 325              		.loc 1 148 10 discriminator 12 view .LVU101
+ 326 00a8 0CF1180C 		add	ip, ip, #24
+ 327 00ac 6045     		cmp	r0, ip
+ 328 00ae 19D0     		beq	.L17
+ 148:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       {
+ 329              		.loc 1 148 10 discriminator 13 view .LVU102
+ 330 00b0 0CF1180C 		add	ip, ip, #24
+ 331 00b4 6045     		cmp	r0, ip
+ 332 00b6 15D0     		beq	.L17
+ 148:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       {
+ 333              		.loc 1 148 10 discriminator 14 view .LVU103
+ 334 00b8 0CF1180C 		add	ip, ip, #24
+ 335 00bc 6045     		cmp	r0, ip
+ 336 00be 11D0     		beq	.L17
+ 165:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 337              		.loc 1 165 9 is_stmt 1 view .LVU104
+ 165:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 338              		.loc 1 165 51 is_stmt 0 view .LVU105
+ 339 00c0 D0F800C0 		ldr	ip, [r0]
+ 165:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 340              		.loc 1 165 57 view .LVU106
+ 341 00c4 4CF4004C 		orr	ip, ip, #32768
+ 342 00c8 4CF0200C 		orr	ip, ip, #32
+ 343 00cc C0F800C0 		str	ip, [r0]
+ 168:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 344              		.loc 1 168 9 is_stmt 1 view .LVU107
+ 168:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 345              		.loc 1 168 40 is_stmt 0 view .LVU108
+ 346 00d0 2068     		ldr	r0, [r4]
+ 168:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 347              		.loc 1 168 59 view .LVU109
+ 348 00d2 0361     		str	r3, [r0, #16]
+ 171:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 349              		.loc 1 171 9 is_stmt 1 view .LVU110
+ 350              	.LVL15:
+ 174:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       }
+ 351              		.loc 1 174 9 view .LVU111
+ 174:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       }
+ 352              		.loc 1 174 53 is_stmt 0 view .LVU112
+ 353 00d4 E36D     		ldr	r3, [r4, #92]
+ 354              	.LVL16:
+ 174:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       }
+ 355              		.loc 1 174 67 view .LVU113
+ 356 00d6 03F01F00 		and	r0, r3, #31
+ 357              	.LVL17:
+ 174:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       }
+ 358              		.loc 1 174 45 view .LVU114
+ 359 00da 0123     		movs	r3, #1
+ 360 00dc 8340     		lsls	r3, r3, r0
+ 174:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       }
+ 361              		.loc 1 174 27 view .LVU115
+ 362 00de A06D     		ldr	r0, [r4, #88]
+ 363 00e0 4360     		str	r3, [r0, #4]
+ARM GAS  /tmp/ccsCIWLP.s 			page 21
+
+
+ 364              	.LVL18:
+ 174:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       }
+ 365              		.loc 1 174 27 view .LVU116
+ 366 00e2 0EE0     		b	.L18
+ 367              	.LVL19:
+ 368              	.L17:
+ 151:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 369              		.loc 1 151 9 is_stmt 1 view .LVU117
+ 151:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 370              		.loc 1 151 49 is_stmt 0 view .LVU118
+ 371 00e4 D0F800C0 		ldr	ip, [r0]
+ 151:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 372              		.loc 1 151 54 view .LVU119
+ 373 00e8 4CF4802C 		orr	ip, ip, #262144
+ 374 00ec C0F800C0 		str	ip, [r0]
+ 154:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 375              		.loc 1 154 9 is_stmt 1 view .LVU120
+ 154:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 376              		.loc 1 154 38 is_stmt 0 view .LVU121
+ 377 00f0 2068     		ldr	r0, [r4]
+ 154:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 378              		.loc 1 154 56 view .LVU122
+ 379 00f2 0361     		str	r3, [r0, #16]
+ 157:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 380              		.loc 1 157 9 is_stmt 1 view .LVU123
+ 381              	.LVL20:
+ 160:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       }
+ 382              		.loc 1 160 9 view .LVU124
+ 160:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       }
+ 383              		.loc 1 160 44 is_stmt 0 view .LVU125
+ 384 00f4 E36D     		ldr	r3, [r4, #92]
+ 385              	.LVL21:
+ 160:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       }
+ 386              		.loc 1 160 58 view .LVU126
+ 387 00f6 03F01F00 		and	r0, r3, #31
+ 388              	.LVL22:
+ 160:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       }
+ 389              		.loc 1 160 36 view .LVU127
+ 390 00fa 3F23     		movs	r3, #63
+ 391 00fc 8340     		lsls	r3, r3, r0
+ 160:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       }
+ 392              		.loc 1 160 27 view .LVU128
+ 393 00fe A06D     		ldr	r0, [r4, #88]
+ 394 0100 8360     		str	r3, [r0, #8]
+ 395              	.LVL23:
+ 396              	.L18:
+ 177:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       {
+ 397              		.loc 1 177 7 is_stmt 1 view .LVU129
+ 177:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       {
+ 398              		.loc 1 177 10 is_stmt 0 view .LVU130
+ 399 0102 2368     		ldr	r3, [r4]
+ 400 0104 DFF830C1 		ldr	ip, .L29+8
+ 401 0108 4948     		ldr	r0, .L29
+ 402 010a 8342     		cmp	r3, r0
+ 403 010c 18BF     		it	ne
+ 404 010e 6345     		cmpne	r3, ip
+ 405 0110 42D0     		beq	.L19
+ARM GAS  /tmp/ccsCIWLP.s 			page 22
+
+
+ 177:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       {
+ 406              		.loc 1 177 10 discriminator 1 view .LVU131
+ 407 0112 1830     		adds	r0, r0, #24
+ 408 0114 8342     		cmp	r3, r0
+ 409 0116 3FD0     		beq	.L19
+ 177:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       {
+ 410              		.loc 1 177 10 discriminator 2 view .LVU132
+ 411 0118 1830     		adds	r0, r0, #24
+ 412 011a 8342     		cmp	r3, r0
+ 413 011c 3CD0     		beq	.L19
+ 177:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       {
+ 414              		.loc 1 177 10 discriminator 3 view .LVU133
+ 415 011e 1830     		adds	r0, r0, #24
+ 416 0120 8342     		cmp	r3, r0
+ 417 0122 39D0     		beq	.L19
+ 177:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       {
+ 418              		.loc 1 177 10 discriminator 4 view .LVU134
+ 419 0124 1830     		adds	r0, r0, #24
+ 420 0126 8342     		cmp	r3, r0
+ 421 0128 36D0     		beq	.L19
+ 177:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       {
+ 422              		.loc 1 177 10 discriminator 5 view .LVU135
+ 423 012a 1830     		adds	r0, r0, #24
+ 424 012c 8342     		cmp	r3, r0
+ 425 012e 33D0     		beq	.L19
+ 177:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       {
+ 426              		.loc 1 177 10 discriminator 6 view .LVU136
+ 427 0130 1830     		adds	r0, r0, #24
+ 428 0132 8342     		cmp	r3, r0
+ 429 0134 30D0     		beq	.L19
+ 177:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       {
+ 430              		.loc 1 177 10 discriminator 7 view .LVU137
+ 431 0136 00F55670 		add	r0, r0, #856
+ 432 013a 8342     		cmp	r3, r0
+ 433 013c 2CD0     		beq	.L19
+ 177:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       {
+ 434              		.loc 1 177 10 discriminator 8 view .LVU138
+ 435 013e 1830     		adds	r0, r0, #24
+ 436 0140 8342     		cmp	r3, r0
+ 437 0142 29D0     		beq	.L19
+ 177:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       {
+ 438              		.loc 1 177 10 discriminator 9 view .LVU139
+ 439 0144 1830     		adds	r0, r0, #24
+ 440 0146 8342     		cmp	r3, r0
+ 441 0148 26D0     		beq	.L19
+ 177:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       {
+ 442              		.loc 1 177 10 discriminator 10 view .LVU140
+ 443 014a 1830     		adds	r0, r0, #24
+ 444 014c 8342     		cmp	r3, r0
+ 445 014e 23D0     		beq	.L19
+ 177:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       {
+ 446              		.loc 1 177 10 discriminator 11 view .LVU141
+ 447 0150 1830     		adds	r0, r0, #24
+ 448 0152 8342     		cmp	r3, r0
+ 449 0154 20D0     		beq	.L19
+ 177:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       {
+ 450              		.loc 1 177 10 discriminator 12 view .LVU142
+ARM GAS  /tmp/ccsCIWLP.s 			page 23
+
+
+ 451 0156 1830     		adds	r0, r0, #24
+ 452 0158 8342     		cmp	r3, r0
+ 453 015a 1DD0     		beq	.L19
+ 177:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       {
+ 454              		.loc 1 177 10 discriminator 13 view .LVU143
+ 455 015c 1830     		adds	r0, r0, #24
+ 456 015e 8342     		cmp	r3, r0
+ 457 0160 1AD0     		beq	.L19
+ 177:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       {
+ 458              		.loc 1 177 10 discriminator 14 view .LVU144
+ 459 0162 1830     		adds	r0, r0, #24
+ 460 0164 8342     		cmp	r3, r0
+ 461 0166 17D0     		beq	.L19
+ 177:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       {
+ 462              		.loc 1 177 10 discriminator 15 view .LVU145
+ 463 0168 3248     		ldr	r0, .L29+4
+ 464 016a 8342     		cmp	r3, r0
+ 465 016c 14D0     		beq	.L19
+ 177:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       {
+ 466              		.loc 1 177 10 discriminator 16 view .LVU146
+ 467 016e 1430     		adds	r0, r0, #20
+ 468 0170 8342     		cmp	r3, r0
+ 469 0172 11D0     		beq	.L19
+ 177:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       {
+ 470              		.loc 1 177 10 discriminator 17 view .LVU147
+ 471 0174 1430     		adds	r0, r0, #20
+ 472 0176 8342     		cmp	r3, r0
+ 473 0178 0ED0     		beq	.L19
+ 177:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       {
+ 474              		.loc 1 177 10 discriminator 18 view .LVU148
+ 475 017a 1430     		adds	r0, r0, #20
+ 476 017c 8342     		cmp	r3, r0
+ 477 017e 0BD0     		beq	.L19
+ 177:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       {
+ 478              		.loc 1 177 10 discriminator 19 view .LVU149
+ 479 0180 1430     		adds	r0, r0, #20
+ 480 0182 8342     		cmp	r3, r0
+ 481 0184 08D0     		beq	.L19
+ 177:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       {
+ 482              		.loc 1 177 10 discriminator 20 view .LVU150
+ 483 0186 1430     		adds	r0, r0, #20
+ 484 0188 8342     		cmp	r3, r0
+ 485 018a 05D0     		beq	.L19
+ 177:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       {
+ 486              		.loc 1 177 10 discriminator 21 view .LVU151
+ 487 018c 1430     		adds	r0, r0, #20
+ 488 018e 8342     		cmp	r3, r0
+ 489 0190 02D0     		beq	.L19
+ 177:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       {
+ 490              		.loc 1 177 10 discriminator 22 view .LVU152
+ 491 0192 1430     		adds	r0, r0, #20
+ 492 0194 8342     		cmp	r3, r0
+ 493 0196 0BD1     		bne	.L20
+ 494              	.L19:
+ 180:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 495              		.loc 1 180 9 is_stmt 1 view .LVU153
+ 496 0198 029B     		ldr	r3, [sp, #8]
+ARM GAS  /tmp/ccsCIWLP.s 			page 24
+
+
+ 497 019a 2046     		mov	r0, r4
+ 498 019c FFF7FEFF 		bl	DMA_MultiBufferSetConfig
+ 499              	.LVL24:
+ 183:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 500              		.loc 1 183 9 view .LVU154
+ 183:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 501              		.loc 1 183 13 is_stmt 0 view .LVU155
+ 502 01a0 636E     		ldr	r3, [r4, #100]
+ 183:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 503              		.loc 1 183 46 view .LVU156
+ 504 01a2 A26E     		ldr	r2, [r4, #104]
+ 183:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 505              		.loc 1 183 40 view .LVU157
+ 506 01a4 5A60     		str	r2, [r3, #4]
+ 185:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****         {
+ 507              		.loc 1 185 9 is_stmt 1 view .LVU158
+ 185:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****         {
+ 508              		.loc 1 185 16 is_stmt 0 view .LVU159
+ 509 01a6 E36E     		ldr	r3, [r4, #108]
+ 185:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****         {
+ 510              		.loc 1 185 11 view .LVU160
+ 511 01a8 13B1     		cbz	r3, .L20
+ 188:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****         }
+ 512              		.loc 1 188 11 is_stmt 1 view .LVU161
+ 188:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****         }
+ 513              		.loc 1 188 15 is_stmt 0 view .LVU162
+ 514 01aa 236F     		ldr	r3, [r4, #112]
+ 188:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****         }
+ 515              		.loc 1 188 53 view .LVU163
+ 516 01ac 626F     		ldr	r2, [r4, #116]
+ 188:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****         }
+ 517              		.loc 1 188 47 view .LVU164
+ 518 01ae 5A60     		str	r2, [r3, #4]
+ 519              	.L20:
+ 193:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     }
+ 520              		.loc 1 193 7 is_stmt 1 view .LVU165
+ 521 01b0 2368     		ldr	r3, [r4]
+ 522 01b2 2149     		ldr	r1, .L29+8
+ 523 01b4 1E4A     		ldr	r2, .L29
+ 524 01b6 9342     		cmp	r3, r2
+ 525 01b8 18BF     		it	ne
+ 526 01ba 8B42     		cmpne	r3, r1
+ 527 01bc 2FD0     		beq	.L21
+ 193:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     }
+ 528              		.loc 1 193 7 is_stmt 0 discriminator 1 view .LVU166
+ 529 01be 1832     		adds	r2, r2, #24
+ 530 01c0 9342     		cmp	r3, r2
+ 531 01c2 2CD0     		beq	.L21
+ 193:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     }
+ 532              		.loc 1 193 7 discriminator 2 view .LVU167
+ 533 01c4 1832     		adds	r2, r2, #24
+ 534 01c6 9342     		cmp	r3, r2
+ 535 01c8 29D0     		beq	.L21
+ 193:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     }
+ 536              		.loc 1 193 7 discriminator 3 view .LVU168
+ 537 01ca 1832     		adds	r2, r2, #24
+ 538 01cc 9342     		cmp	r3, r2
+ARM GAS  /tmp/ccsCIWLP.s 			page 25
+
+
+ 539 01ce 26D0     		beq	.L21
+ 193:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     }
+ 540              		.loc 1 193 7 discriminator 4 view .LVU169
+ 541 01d0 1832     		adds	r2, r2, #24
+ 542 01d2 9342     		cmp	r3, r2
+ 543 01d4 23D0     		beq	.L21
+ 193:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     }
+ 544              		.loc 1 193 7 discriminator 5 view .LVU170
+ 545 01d6 1832     		adds	r2, r2, #24
+ 546 01d8 9342     		cmp	r3, r2
+ 547 01da 20D0     		beq	.L21
+ 193:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     }
+ 548              		.loc 1 193 7 discriminator 6 view .LVU171
+ 549 01dc 1832     		adds	r2, r2, #24
+ 550 01de 9342     		cmp	r3, r2
+ 551 01e0 1DD0     		beq	.L21
+ 193:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     }
+ 552              		.loc 1 193 7 discriminator 7 view .LVU172
+ 553 01e2 02F55672 		add	r2, r2, #856
+ 554 01e6 9342     		cmp	r3, r2
+ 555 01e8 19D0     		beq	.L21
+ 193:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     }
+ 556              		.loc 1 193 7 discriminator 8 view .LVU173
+ 557 01ea 1832     		adds	r2, r2, #24
+ 558 01ec 9342     		cmp	r3, r2
+ 559 01ee 16D0     		beq	.L21
+ 193:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     }
+ 560              		.loc 1 193 7 discriminator 9 view .LVU174
+ 561 01f0 1832     		adds	r2, r2, #24
+ 562 01f2 9342     		cmp	r3, r2
+ 563 01f4 13D0     		beq	.L21
+ 193:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     }
+ 564              		.loc 1 193 7 discriminator 10 view .LVU175
+ 565 01f6 1832     		adds	r2, r2, #24
+ 566 01f8 9342     		cmp	r3, r2
+ 567 01fa 10D0     		beq	.L21
+ 193:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     }
+ 568              		.loc 1 193 7 discriminator 11 view .LVU176
+ 569 01fc 1832     		adds	r2, r2, #24
+ 570 01fe 9342     		cmp	r3, r2
+ 571 0200 0DD0     		beq	.L21
+ 193:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     }
+ 572              		.loc 1 193 7 discriminator 12 view .LVU177
+ 573 0202 1832     		adds	r2, r2, #24
+ 574 0204 9342     		cmp	r3, r2
+ 575 0206 0AD0     		beq	.L21
+ 193:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     }
+ 576              		.loc 1 193 7 discriminator 13 view .LVU178
+ 577 0208 1832     		adds	r2, r2, #24
+ 578 020a 9342     		cmp	r3, r2
+ 579 020c 07D0     		beq	.L21
+ 193:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     }
+ 580              		.loc 1 193 7 discriminator 14 view .LVU179
+ 581 020e 1832     		adds	r2, r2, #24
+ 582 0210 9342     		cmp	r3, r2
+ 583 0212 04D0     		beq	.L21
+ 193:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     }
+ARM GAS  /tmp/ccsCIWLP.s 			page 26
+
+
+ 584              		.loc 1 193 7 discriminator 16 view .LVU180
+ 585 0214 1A68     		ldr	r2, [r3]
+ 586 0216 42F00102 		orr	r2, r2, #1
+ 587 021a 1A60     		str	r2, [r3]
+ 588 021c 03E0     		b	.L23
+ 589              	.L21:
+ 193:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     }
+ 590              		.loc 1 193 7 discriminator 15 view .LVU181
+ 591 021e 1A68     		ldr	r2, [r3]
+ 592 0220 42F00102 		orr	r2, r2, #1
+ 593 0224 1A60     		str	r2, [r3]
+ 594              	.L23:
+ 122:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   __IO uint32_t *ifcRegister_Base; /* DMA Stream Interrupt Clear register */
+ 595              		.loc 1 122 21 view .LVU182
+ 596 0226 0020     		movs	r0, #0
+ 597 0228 FFE6     		b	.L15
+ 598              	.LVL25:
+ 599              	.L25:
+ 138:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 600              		.loc 1 138 5 discriminator 1 view .LVU183
+ 601 022a 0220     		movs	r0, #2
+ 602 022c FDE6     		b	.L15
+ 603              	.L30:
+ 604 022e 00BF     		.align	2
+ 605              	.L29:
+ 606 0230 28000240 		.word	1073872936
+ 607 0234 08540258 		.word	1476547592
+ 608 0238 10000240 		.word	1073872912
+ 609              		.cfi_endproc
+ 610              	.LFE146:
+ 612              		.section	.text.HAL_DMAEx_MultiBufferStart_IT,"ax",%progbits
+ 613              		.align	1
+ 614              		.global	HAL_DMAEx_MultiBufferStart_IT
+ 615              		.syntax unified
+ 616              		.thumb
+ 617              		.thumb_func
+ 619              	HAL_DMAEx_MultiBufferStart_IT:
+ 620              	.LVL26:
+ 621              	.LFB147:
+ 218:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   HAL_StatusTypeDef status = HAL_OK;
+ 622              		.loc 1 218 1 is_stmt 1 view -0
+ 623              		.cfi_startproc
+ 624              		@ args = 4, pretend = 0, frame = 0
+ 625              		@ frame_needed = 0, uses_anonymous_args = 0
+ 218:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   HAL_StatusTypeDef status = HAL_OK;
+ 626              		.loc 1 218 1 is_stmt 0 view .LVU185
+ 627 0000 10B5     		push	{r4, lr}
+ 628              		.cfi_def_cfa_offset 8
+ 629              		.cfi_offset 4, -8
+ 630              		.cfi_offset 14, -4
+ 631 0002 0446     		mov	r4, r0
+ 219:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   __IO uint32_t *ifcRegister_Base; /* DMA Stream Interrupt Clear register */
+ 632              		.loc 1 219 3 is_stmt 1 view .LVU186
+ 633              	.LVL27:
+ 220:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 634              		.loc 1 220 3 view .LVU187
+ 223:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   assert_param(IS_DMA_ALL_INSTANCE(hdma->Instance));
+ARM GAS  /tmp/ccsCIWLP.s 			page 27
+
+
+ 635              		.loc 1 223 3 view .LVU188
+ 224:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 636              		.loc 1 224 3 view .LVU189
+ 227:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   {
+ 637              		.loc 1 227 3 view .LVU190
+ 227:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   {
+ 638              		.loc 1 227 16 is_stmt 0 view .LVU191
+ 639 0004 8068     		ldr	r0, [r0, #8]
+ 640              	.LVL28:
+ 227:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   {
+ 641              		.loc 1 227 5 view .LVU192
+ 642 0006 8028     		cmp	r0, #128
+ 643 0008 10D0     		beq	.L54
+ 234:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 644              		.loc 1 234 3 is_stmt 1 view .LVU193
+ 234:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 645              		.loc 1 234 3 view .LVU194
+ 646 000a 94F83400 		ldrb	r0, [r4, #52]	@ zero_extendqisi2
+ 647 000e 0128     		cmp	r0, #1
+ 648 0010 00F0CA81 		beq	.L51
+ 234:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 649              		.loc 1 234 3 discriminator 2 view .LVU195
+ 650 0014 0120     		movs	r0, #1
+ 651 0016 84F83400 		strb	r0, [r4, #52]
+ 234:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 652              		.loc 1 234 3 discriminator 2 view .LVU196
+ 236:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   {
+ 653              		.loc 1 236 3 view .LVU197
+ 236:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   {
+ 654              		.loc 1 236 33 is_stmt 0 view .LVU198
+ 655 001a 94F83500 		ldrb	r0, [r4, #53]	@ zero_extendqisi2
+ 236:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   {
+ 656              		.loc 1 236 5 view .LVU199
+ 657 001e 0128     		cmp	r0, #1
+ 658 0020 08D0     		beq	.L55
+ 335:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 659              		.loc 1 335 5 is_stmt 1 view .LVU200
+ 335:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 660              		.loc 1 335 21 is_stmt 0 view .LVU201
+ 661 0022 4FF40063 		mov	r3, #2048
+ 662              	.LVL29:
+ 335:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 663              		.loc 1 335 21 view .LVU202
+ 664 0026 6365     		str	r3, [r4, #84]
+ 338:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   }
+ 665              		.loc 1 338 5 is_stmt 1 view .LVU203
+ 666              	.LVL30:
+ 667              	.L50:
+ 230:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   }
+ 668              		.loc 1 230 12 is_stmt 0 view .LVU204
+ 669 0028 0120     		movs	r0, #1
+ 670              	.LVL31:
+ 671              	.L33:
+ 341:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 672              		.loc 1 341 1 view .LVU205
+ 673 002a 10BD     		pop	{r4, pc}
+ 674              	.LVL32:
+ARM GAS  /tmp/ccsCIWLP.s 			page 28
+
+
+ 675              	.L54:
+ 229:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     return HAL_ERROR;
+ 676              		.loc 1 229 5 is_stmt 1 view .LVU206
+ 229:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     return HAL_ERROR;
+ 677              		.loc 1 229 21 is_stmt 0 view .LVU207
+ 678 002c 4FF48073 		mov	r3, #256
+ 679              	.LVL33:
+ 229:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     return HAL_ERROR;
+ 680              		.loc 1 229 21 view .LVU208
+ 681 0030 6365     		str	r3, [r4, #84]
+ 230:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   }
+ 682              		.loc 1 230 5 is_stmt 1 view .LVU209
+ 230:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   }
+ 683              		.loc 1 230 12 is_stmt 0 view .LVU210
+ 684 0032 F9E7     		b	.L50
+ 685              	.LVL34:
+ 686              	.L55:
+ 239:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 687              		.loc 1 239 5 is_stmt 1 view .LVU211
+ 239:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 688              		.loc 1 239 17 is_stmt 0 view .LVU212
+ 689 0034 0220     		movs	r0, #2
+ 690 0036 84F83500 		strb	r0, [r4, #53]
+ 242:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 691              		.loc 1 242 5 is_stmt 1 view .LVU213
+ 242:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 692              		.loc 1 242 21 is_stmt 0 view .LVU214
+ 693 003a 0020     		movs	r0, #0
+ 694 003c 6065     		str	r0, [r4, #84]
+ 244:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 695              		.loc 1 244 5 is_stmt 1 view .LVU215
+ 244:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 696              		.loc 1 244 8 is_stmt 0 view .LVU216
+ 697 003e 2068     		ldr	r0, [r4]
+ 698 0040 DFF8F0E1 		ldr	lr, .L58
+ 699 0044 DFF8F0C1 		ldr	ip, .L58+4
+ 700 0048 6045     		cmp	r0, ip
+ 701 004a 18BF     		it	ne
+ 702 004c 7045     		cmpne	r0, lr
+ 703 004e 49D0     		beq	.L35
+ 244:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 704              		.loc 1 244 8 discriminator 1 view .LVU217
+ 705 0050 0CF1180C 		add	ip, ip, #24
+ 706 0054 6045     		cmp	r0, ip
+ 707 0056 45D0     		beq	.L35
+ 244:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 708              		.loc 1 244 8 discriminator 2 view .LVU218
+ 709 0058 0CF1180C 		add	ip, ip, #24
+ 710 005c 6045     		cmp	r0, ip
+ 711 005e 41D0     		beq	.L35
+ 244:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 712              		.loc 1 244 8 discriminator 3 view .LVU219
+ 713 0060 0CF1180C 		add	ip, ip, #24
+ 714 0064 6045     		cmp	r0, ip
+ 715 0066 3DD0     		beq	.L35
+ 244:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 716              		.loc 1 244 8 discriminator 4 view .LVU220
+ARM GAS  /tmp/ccsCIWLP.s 			page 29
+
+
+ 717 0068 0CF1180C 		add	ip, ip, #24
+ 718 006c 6045     		cmp	r0, ip
+ 719 006e 39D0     		beq	.L35
+ 244:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 720              		.loc 1 244 8 discriminator 5 view .LVU221
+ 721 0070 0CF1180C 		add	ip, ip, #24
+ 722 0074 6045     		cmp	r0, ip
+ 723 0076 35D0     		beq	.L35
+ 244:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 724              		.loc 1 244 8 discriminator 6 view .LVU222
+ 725 0078 0CF1180C 		add	ip, ip, #24
+ 726 007c 6045     		cmp	r0, ip
+ 727 007e 31D0     		beq	.L35
+ 244:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 728              		.loc 1 244 8 discriminator 7 view .LVU223
+ 729 0080 0CF5567C 		add	ip, ip, #856
+ 730 0084 6045     		cmp	r0, ip
+ 731 0086 2DD0     		beq	.L35
+ 244:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 732              		.loc 1 244 8 discriminator 8 view .LVU224
+ 733 0088 0CF1180C 		add	ip, ip, #24
+ 734 008c 6045     		cmp	r0, ip
+ 735 008e 29D0     		beq	.L35
+ 244:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 736              		.loc 1 244 8 discriminator 9 view .LVU225
+ 737 0090 0CF1180C 		add	ip, ip, #24
+ 738 0094 6045     		cmp	r0, ip
+ 739 0096 25D0     		beq	.L35
+ 244:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 740              		.loc 1 244 8 discriminator 10 view .LVU226
+ 741 0098 0CF1180C 		add	ip, ip, #24
+ 742 009c 6045     		cmp	r0, ip
+ 743 009e 21D0     		beq	.L35
+ 244:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 744              		.loc 1 244 8 discriminator 11 view .LVU227
+ 745 00a0 0CF1180C 		add	ip, ip, #24
+ 746 00a4 6045     		cmp	r0, ip
+ 747 00a6 1DD0     		beq	.L35
+ 244:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 748              		.loc 1 244 8 discriminator 12 view .LVU228
+ 749 00a8 0CF1180C 		add	ip, ip, #24
+ 750 00ac 6045     		cmp	r0, ip
+ 751 00ae 19D0     		beq	.L35
+ 244:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 752              		.loc 1 244 8 discriminator 13 view .LVU229
+ 753 00b0 0CF1180C 		add	ip, ip, #24
+ 754 00b4 6045     		cmp	r0, ip
+ 755 00b6 15D0     		beq	.L35
+ 244:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 756              		.loc 1 244 8 discriminator 14 view .LVU230
+ 757 00b8 0CF1180C 		add	ip, ip, #24
+ 758 00bc 6045     		cmp	r0, ip
+ 759 00be 11D0     		beq	.L35
+ 261:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 760              		.loc 1 261 7 is_stmt 1 view .LVU231
+ 261:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 761              		.loc 1 261 49 is_stmt 0 view .LVU232
+ARM GAS  /tmp/ccsCIWLP.s 			page 30
+
+
+ 762 00c0 D0F800C0 		ldr	ip, [r0]
+ 261:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 763              		.loc 1 261 55 view .LVU233
+ 764 00c4 4CF4004C 		orr	ip, ip, #32768
+ 765 00c8 4CF0200C 		orr	ip, ip, #32
+ 766 00cc C0F800C0 		str	ip, [r0]
+ 264:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 767              		.loc 1 264 7 is_stmt 1 view .LVU234
+ 264:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 768              		.loc 1 264 38 is_stmt 0 view .LVU235
+ 769 00d0 2068     		ldr	r0, [r4]
+ 264:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 770              		.loc 1 264 57 view .LVU236
+ 771 00d2 0361     		str	r3, [r0, #16]
+ 267:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 772              		.loc 1 267 7 is_stmt 1 view .LVU237
+ 773              	.LVL35:
+ 270:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     }
+ 774              		.loc 1 270 7 view .LVU238
+ 270:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     }
+ 775              		.loc 1 270 51 is_stmt 0 view .LVU239
+ 776 00d4 E36D     		ldr	r3, [r4, #92]
+ 777              	.LVL36:
+ 270:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     }
+ 778              		.loc 1 270 65 view .LVU240
+ 779 00d6 03F01F00 		and	r0, r3, #31
+ 780              	.LVL37:
+ 270:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     }
+ 781              		.loc 1 270 43 view .LVU241
+ 782 00da 0123     		movs	r3, #1
+ 783 00dc 8340     		lsls	r3, r3, r0
+ 270:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     }
+ 784              		.loc 1 270 25 view .LVU242
+ 785 00de A06D     		ldr	r0, [r4, #88]
+ 786 00e0 4360     		str	r3, [r0, #4]
+ 787              	.LVL38:
+ 270:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     }
+ 788              		.loc 1 270 25 view .LVU243
+ 789 00e2 0EE0     		b	.L36
+ 790              	.LVL39:
+ 791              	.L35:
+ 247:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 792              		.loc 1 247 7 is_stmt 1 view .LVU244
+ 247:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 793              		.loc 1 247 47 is_stmt 0 view .LVU245
+ 794 00e4 D0F800C0 		ldr	ip, [r0]
+ 247:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 795              		.loc 1 247 52 view .LVU246
+ 796 00e8 4CF4802C 		orr	ip, ip, #262144
+ 797 00ec C0F800C0 		str	ip, [r0]
+ 250:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 798              		.loc 1 250 7 is_stmt 1 view .LVU247
+ 250:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 799              		.loc 1 250 36 is_stmt 0 view .LVU248
+ 800 00f0 2068     		ldr	r0, [r4]
+ 250:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 801              		.loc 1 250 54 view .LVU249
+ARM GAS  /tmp/ccsCIWLP.s 			page 31
+
+
+ 802 00f2 0361     		str	r3, [r0, #16]
+ 253:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 803              		.loc 1 253 7 is_stmt 1 view .LVU250
+ 804              	.LVL40:
+ 256:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     }
+ 805              		.loc 1 256 7 view .LVU251
+ 256:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     }
+ 806              		.loc 1 256 42 is_stmt 0 view .LVU252
+ 807 00f4 E36D     		ldr	r3, [r4, #92]
+ 808              	.LVL41:
+ 256:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     }
+ 809              		.loc 1 256 56 view .LVU253
+ 810 00f6 03F01F00 		and	r0, r3, #31
+ 811              	.LVL42:
+ 256:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     }
+ 812              		.loc 1 256 34 view .LVU254
+ 813 00fa 3F23     		movs	r3, #63
+ 814 00fc 8340     		lsls	r3, r3, r0
+ 256:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     }
+ 815              		.loc 1 256 25 view .LVU255
+ 816 00fe A06D     		ldr	r0, [r4, #88]
+ 817 0100 8360     		str	r3, [r0, #8]
+ 818              	.LVL43:
+ 819              	.L36:
+ 274:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 820              		.loc 1 274 5 is_stmt 1 view .LVU256
+ 821 0102 029B     		ldr	r3, [sp, #8]
+ 822 0104 2046     		mov	r0, r4
+ 823 0106 FFF7FEFF 		bl	DMA_MultiBufferSetConfig
+ 824              	.LVL44:
+ 276:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 825              		.loc 1 276 5 view .LVU257
+ 276:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 826              		.loc 1 276 8 is_stmt 0 view .LVU258
+ 827 010a 2368     		ldr	r3, [r4]
+ 828 010c 4949     		ldr	r1, .L58
+ 829 010e 4A4A     		ldr	r2, .L58+4
+ 830 0110 9342     		cmp	r3, r2
+ 831 0112 18BF     		it	ne
+ 832 0114 8B42     		cmpne	r3, r1
+ 833 0116 42D0     		beq	.L37
+ 276:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 834              		.loc 1 276 8 discriminator 1 view .LVU259
+ 835 0118 1832     		adds	r2, r2, #24
+ 836 011a 9342     		cmp	r3, r2
+ 837 011c 3FD0     		beq	.L37
+ 276:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 838              		.loc 1 276 8 discriminator 2 view .LVU260
+ 839 011e 1832     		adds	r2, r2, #24
+ 840 0120 9342     		cmp	r3, r2
+ 841 0122 3CD0     		beq	.L37
+ 276:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 842              		.loc 1 276 8 discriminator 3 view .LVU261
+ 843 0124 1832     		adds	r2, r2, #24
+ 844 0126 9342     		cmp	r3, r2
+ 845 0128 39D0     		beq	.L37
+ 276:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ARM GAS  /tmp/ccsCIWLP.s 			page 32
+
+
+ 846              		.loc 1 276 8 discriminator 4 view .LVU262
+ 847 012a 1832     		adds	r2, r2, #24
+ 848 012c 9342     		cmp	r3, r2
+ 849 012e 36D0     		beq	.L37
+ 276:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 850              		.loc 1 276 8 discriminator 5 view .LVU263
+ 851 0130 1832     		adds	r2, r2, #24
+ 852 0132 9342     		cmp	r3, r2
+ 853 0134 33D0     		beq	.L37
+ 276:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 854              		.loc 1 276 8 discriminator 6 view .LVU264
+ 855 0136 1832     		adds	r2, r2, #24
+ 856 0138 9342     		cmp	r3, r2
+ 857 013a 30D0     		beq	.L37
+ 276:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 858              		.loc 1 276 8 discriminator 7 view .LVU265
+ 859 013c 02F55672 		add	r2, r2, #856
+ 860 0140 9342     		cmp	r3, r2
+ 861 0142 2CD0     		beq	.L37
+ 276:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 862              		.loc 1 276 8 discriminator 8 view .LVU266
+ 863 0144 1832     		adds	r2, r2, #24
+ 864 0146 9342     		cmp	r3, r2
+ 865 0148 29D0     		beq	.L37
+ 276:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 866              		.loc 1 276 8 discriminator 9 view .LVU267
+ 867 014a 1832     		adds	r2, r2, #24
+ 868 014c 9342     		cmp	r3, r2
+ 869 014e 26D0     		beq	.L37
+ 276:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 870              		.loc 1 276 8 discriminator 10 view .LVU268
+ 871 0150 1832     		adds	r2, r2, #24
+ 872 0152 9342     		cmp	r3, r2
+ 873 0154 23D0     		beq	.L37
+ 276:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 874              		.loc 1 276 8 discriminator 11 view .LVU269
+ 875 0156 1832     		adds	r2, r2, #24
+ 876 0158 9342     		cmp	r3, r2
+ 877 015a 20D0     		beq	.L37
+ 276:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 878              		.loc 1 276 8 discriminator 12 view .LVU270
+ 879 015c 1832     		adds	r2, r2, #24
+ 880 015e 9342     		cmp	r3, r2
+ 881 0160 1DD0     		beq	.L37
+ 276:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 882              		.loc 1 276 8 discriminator 13 view .LVU271
+ 883 0162 1832     		adds	r2, r2, #24
+ 884 0164 9342     		cmp	r3, r2
+ 885 0166 1AD0     		beq	.L37
+ 276:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 886              		.loc 1 276 8 discriminator 14 view .LVU272
+ 887 0168 1832     		adds	r2, r2, #24
+ 888 016a 9342     		cmp	r3, r2
+ 889 016c 17D0     		beq	.L37
+ 276:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 890              		.loc 1 276 8 discriminator 15 view .LVU273
+ 891 016e 334A     		ldr	r2, .L58+8
+ARM GAS  /tmp/ccsCIWLP.s 			page 33
+
+
+ 892 0170 9342     		cmp	r3, r2
+ 893 0172 14D0     		beq	.L37
+ 276:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 894              		.loc 1 276 8 discriminator 16 view .LVU274
+ 895 0174 1432     		adds	r2, r2, #20
+ 896 0176 9342     		cmp	r3, r2
+ 897 0178 11D0     		beq	.L37
+ 276:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 898              		.loc 1 276 8 discriminator 17 view .LVU275
+ 899 017a 1432     		adds	r2, r2, #20
+ 900 017c 9342     		cmp	r3, r2
+ 901 017e 0ED0     		beq	.L37
+ 276:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 902              		.loc 1 276 8 discriminator 18 view .LVU276
+ 903 0180 1432     		adds	r2, r2, #20
+ 904 0182 9342     		cmp	r3, r2
+ 905 0184 0BD0     		beq	.L37
+ 276:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 906              		.loc 1 276 8 discriminator 19 view .LVU277
+ 907 0186 1432     		adds	r2, r2, #20
+ 908 0188 9342     		cmp	r3, r2
+ 909 018a 08D0     		beq	.L37
+ 276:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 910              		.loc 1 276 8 discriminator 20 view .LVU278
+ 911 018c 1432     		adds	r2, r2, #20
+ 912 018e 9342     		cmp	r3, r2
+ 913 0190 05D0     		beq	.L37
+ 276:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 914              		.loc 1 276 8 discriminator 21 view .LVU279
+ 915 0192 1432     		adds	r2, r2, #20
+ 916 0194 9342     		cmp	r3, r2
+ 917 0196 02D0     		beq	.L37
+ 276:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 918              		.loc 1 276 8 discriminator 22 view .LVU280
+ 919 0198 1432     		adds	r2, r2, #20
+ 920 019a 9342     		cmp	r3, r2
+ 921 019c 07D1     		bne	.L38
+ 922              	.L37:
+ 279:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 923              		.loc 1 279 7 is_stmt 1 view .LVU281
+ 279:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 924              		.loc 1 279 11 is_stmt 0 view .LVU282
+ 925 019e 636E     		ldr	r3, [r4, #100]
+ 279:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 926              		.loc 1 279 44 view .LVU283
+ 927 01a0 A26E     		ldr	r2, [r4, #104]
+ 279:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 928              		.loc 1 279 38 view .LVU284
+ 929 01a2 5A60     		str	r2, [r3, #4]
+ 281:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       {
+ 930              		.loc 1 281 7 is_stmt 1 view .LVU285
+ 281:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       {
+ 931              		.loc 1 281 14 is_stmt 0 view .LVU286
+ 932 01a4 E36E     		ldr	r3, [r4, #108]
+ 281:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       {
+ 933              		.loc 1 281 9 view .LVU287
+ 934 01a6 13B1     		cbz	r3, .L38
+ARM GAS  /tmp/ccsCIWLP.s 			page 34
+
+
+ 284:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       }
+ 935              		.loc 1 284 9 is_stmt 1 view .LVU288
+ 284:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       }
+ 936              		.loc 1 284 13 is_stmt 0 view .LVU289
+ 937 01a8 236F     		ldr	r3, [r4, #112]
+ 284:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       }
+ 938              		.loc 1 284 51 view .LVU290
+ 939 01aa 626F     		ldr	r2, [r4, #116]
+ 284:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       }
+ 940              		.loc 1 284 45 view .LVU291
+ 941 01ac 5A60     		str	r2, [r3, #4]
+ 942              	.L38:
+ 288:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 943              		.loc 1 288 5 is_stmt 1 view .LVU292
+ 288:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 944              		.loc 1 288 8 is_stmt 0 view .LVU293
+ 945 01ae 2368     		ldr	r3, [r4]
+ 946 01b0 2049     		ldr	r1, .L58
+ 947 01b2 214A     		ldr	r2, .L58+4
+ 948 01b4 9342     		cmp	r3, r2
+ 949 01b6 18BF     		it	ne
+ 950 01b8 8B42     		cmpne	r3, r1
+ 951 01ba 41D0     		beq	.L39
+ 288:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 952              		.loc 1 288 8 discriminator 1 view .LVU294
+ 953 01bc 1832     		adds	r2, r2, #24
+ 954 01be 9342     		cmp	r3, r2
+ 955 01c0 3ED0     		beq	.L39
+ 288:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 956              		.loc 1 288 8 discriminator 2 view .LVU295
+ 957 01c2 1832     		adds	r2, r2, #24
+ 958 01c4 9342     		cmp	r3, r2
+ 959 01c6 3BD0     		beq	.L39
+ 288:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 960              		.loc 1 288 8 discriminator 3 view .LVU296
+ 961 01c8 1832     		adds	r2, r2, #24
+ 962 01ca 9342     		cmp	r3, r2
+ 963 01cc 38D0     		beq	.L39
+ 288:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 964              		.loc 1 288 8 discriminator 4 view .LVU297
+ 965 01ce 1832     		adds	r2, r2, #24
+ 966 01d0 9342     		cmp	r3, r2
+ 967 01d2 35D0     		beq	.L39
+ 288:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 968              		.loc 1 288 8 discriminator 5 view .LVU298
+ 969 01d4 1832     		adds	r2, r2, #24
+ 970 01d6 9342     		cmp	r3, r2
+ 971 01d8 32D0     		beq	.L39
+ 288:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 972              		.loc 1 288 8 discriminator 6 view .LVU299
+ 973 01da 1832     		adds	r2, r2, #24
+ 974 01dc 9342     		cmp	r3, r2
+ 975 01de 2FD0     		beq	.L39
+ 288:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 976              		.loc 1 288 8 discriminator 7 view .LVU300
+ 977 01e0 02F55672 		add	r2, r2, #856
+ 978 01e4 9342     		cmp	r3, r2
+ARM GAS  /tmp/ccsCIWLP.s 			page 35
+
+
+ 979 01e6 2BD0     		beq	.L39
+ 288:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 980              		.loc 1 288 8 discriminator 8 view .LVU301
+ 981 01e8 1832     		adds	r2, r2, #24
+ 982 01ea 9342     		cmp	r3, r2
+ 983 01ec 28D0     		beq	.L39
+ 288:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 984              		.loc 1 288 8 discriminator 9 view .LVU302
+ 985 01ee 1832     		adds	r2, r2, #24
+ 986 01f0 9342     		cmp	r3, r2
+ 987 01f2 25D0     		beq	.L39
+ 288:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 988              		.loc 1 288 8 discriminator 10 view .LVU303
+ 989 01f4 1832     		adds	r2, r2, #24
+ 990 01f6 9342     		cmp	r3, r2
+ 991 01f8 22D0     		beq	.L39
+ 288:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 992              		.loc 1 288 8 discriminator 11 view .LVU304
+ 993 01fa 1832     		adds	r2, r2, #24
+ 994 01fc 9342     		cmp	r3, r2
+ 995 01fe 1FD0     		beq	.L39
+ 288:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 996              		.loc 1 288 8 discriminator 12 view .LVU305
+ 997 0200 1832     		adds	r2, r2, #24
+ 998 0202 9342     		cmp	r3, r2
+ 999 0204 1CD0     		beq	.L39
+ 288:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 1000              		.loc 1 288 8 discriminator 13 view .LVU306
+ 1001 0206 1832     		adds	r2, r2, #24
+ 1002 0208 9342     		cmp	r3, r2
+ 1003 020a 19D0     		beq	.L39
+ 288:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 1004              		.loc 1 288 8 discriminator 14 view .LVU307
+ 1005 020c 1832     		adds	r2, r2, #24
+ 1006 020e 9342     		cmp	r3, r2
+ 1007 0210 16D0     		beq	.L39
+ 303:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 1008              		.loc 1 303 7 is_stmt 1 view .LVU308
+ 1009 0212 1A68     		ldr	r2, [r3]
+ 1010 0214 22F00E02 		bic	r2, r2, #14
+ 1011 0218 42F00A02 		orr	r2, r2, #10
+ 1012 021c 1A60     		str	r2, [r3]
+ 305:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       {
+ 1013              		.loc 1 305 7 view .LVU309
+ 305:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       {
+ 1014              		.loc 1 305 15 is_stmt 0 view .LVU310
+ 1015 021e 236C     		ldr	r3, [r4, #64]
+ 305:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       {
+ 1016              		.loc 1 305 9 view .LVU311
+ 1017 0220 002B     		cmp	r3, #0
+ 1018 0222 00F0B680 		beq	.L56
+ 1019              	.L40:
+ 308:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       }
+ 1020              		.loc 1 308 9 is_stmt 1 view .LVU312
+ 308:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       }
+ 1021              		.loc 1 308 40 is_stmt 0 view .LVU313
+ 1022 0226 2268     		ldr	r2, [r4]
+ARM GAS  /tmp/ccsCIWLP.s 			page 36
+
+
+ 308:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       }
+ 1023              		.loc 1 308 51 view .LVU314
+ 1024 0228 1368     		ldr	r3, [r2]
+ 308:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       }
+ 1025              		.loc 1 308 58 view .LVU315
+ 1026 022a 43F00403 		orr	r3, r3, #4
+ 1027 022e 1360     		str	r3, [r2]
+ 1028 0230 1AE0     		b	.L43
+ 1029              	.L59:
+ 1030 0232 00BF     		.align	2
+ 1031              	.L58:
+ 1032 0234 10000240 		.word	1073872912
+ 1033 0238 28000240 		.word	1073872936
+ 1034 023c 08540258 		.word	1476547592
+ 1035              	.L39:
+ 291:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       ((DMA_Stream_TypeDef   *)hdma->Instance)->FCR |= DMA_IT_FE;
+ 1036              		.loc 1 291 7 is_stmt 1 view .LVU316
+ 1037 0240 1A68     		ldr	r2, [r3]
+ 1038 0242 22F01E02 		bic	r2, r2, #30
+ 1039 0246 42F01602 		orr	r2, r2, #22
+ 1040 024a 1A60     		str	r2, [r3]
+ 292:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 1041              		.loc 1 292 7 view .LVU317
+ 292:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 1042              		.loc 1 292 36 is_stmt 0 view .LVU318
+ 1043 024c 2268     		ldr	r2, [r4]
+ 292:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 1044              		.loc 1 292 47 view .LVU319
+ 1045 024e 5369     		ldr	r3, [r2, #20]
+ 292:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 1046              		.loc 1 292 53 view .LVU320
+ 1047 0250 43F08003 		orr	r3, r3, #128
+ 1048 0254 5361     		str	r3, [r2, #20]
+ 294:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       {
+ 1049              		.loc 1 294 7 is_stmt 1 view .LVU321
+ 294:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       {
+ 1050              		.loc 1 294 15 is_stmt 0 view .LVU322
+ 1051 0256 236C     		ldr	r3, [r4, #64]
+ 294:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       {
+ 1052              		.loc 1 294 9 view .LVU323
+ 1053 0258 002B     		cmp	r3, #0
+ 1054 025a 00F09580 		beq	.L57
+ 1055              	.L42:
+ 297:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       }
+ 1056              		.loc 1 297 9 is_stmt 1 view .LVU324
+ 297:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       }
+ 1057              		.loc 1 297 38 is_stmt 0 view .LVU325
+ 1058 025e 2268     		ldr	r2, [r4]
+ 297:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       }
+ 1059              		.loc 1 297 49 view .LVU326
+ 1060 0260 1368     		ldr	r3, [r2]
+ 297:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       }
+ 1061              		.loc 1 297 55 view .LVU327
+ 1062 0262 43F00803 		orr	r3, r3, #8
+ 1063 0266 1360     		str	r3, [r2]
+ 1064              	.L43:
+ 312:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ARM GAS  /tmp/ccsCIWLP.s 			page 37
+
+
+ 1065              		.loc 1 312 5 is_stmt 1 view .LVU328
+ 312:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 1066              		.loc 1 312 8 is_stmt 0 view .LVU329
+ 1067 0268 2368     		ldr	r3, [r4]
+ 1068 026a 5049     		ldr	r1, .L60
+ 1069 026c 504A     		ldr	r2, .L60+4
+ 1070 026e 9342     		cmp	r3, r2
+ 1071 0270 18BF     		it	ne
+ 1072 0272 8B42     		cmpne	r3, r1
+ 1073 0274 42D0     		beq	.L44
+ 312:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 1074              		.loc 1 312 8 discriminator 1 view .LVU330
+ 1075 0276 1832     		adds	r2, r2, #24
+ 1076 0278 9342     		cmp	r3, r2
+ 1077 027a 3FD0     		beq	.L44
+ 312:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 1078              		.loc 1 312 8 discriminator 2 view .LVU331
+ 1079 027c 1832     		adds	r2, r2, #24
+ 1080 027e 9342     		cmp	r3, r2
+ 1081 0280 3CD0     		beq	.L44
+ 312:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 1082              		.loc 1 312 8 discriminator 3 view .LVU332
+ 1083 0282 1832     		adds	r2, r2, #24
+ 1084 0284 9342     		cmp	r3, r2
+ 1085 0286 39D0     		beq	.L44
+ 312:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 1086              		.loc 1 312 8 discriminator 4 view .LVU333
+ 1087 0288 1832     		adds	r2, r2, #24
+ 1088 028a 9342     		cmp	r3, r2
+ 1089 028c 36D0     		beq	.L44
+ 312:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 1090              		.loc 1 312 8 discriminator 5 view .LVU334
+ 1091 028e 1832     		adds	r2, r2, #24
+ 1092 0290 9342     		cmp	r3, r2
+ 1093 0292 33D0     		beq	.L44
+ 312:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 1094              		.loc 1 312 8 discriminator 6 view .LVU335
+ 1095 0294 1832     		adds	r2, r2, #24
+ 1096 0296 9342     		cmp	r3, r2
+ 1097 0298 30D0     		beq	.L44
+ 312:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 1098              		.loc 1 312 8 discriminator 7 view .LVU336
+ 1099 029a 02F55672 		add	r2, r2, #856
+ 1100 029e 9342     		cmp	r3, r2
+ 1101 02a0 2CD0     		beq	.L44
+ 312:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 1102              		.loc 1 312 8 discriminator 8 view .LVU337
+ 1103 02a2 1832     		adds	r2, r2, #24
+ 1104 02a4 9342     		cmp	r3, r2
+ 1105 02a6 29D0     		beq	.L44
+ 312:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 1106              		.loc 1 312 8 discriminator 9 view .LVU338
+ 1107 02a8 1832     		adds	r2, r2, #24
+ 1108 02aa 9342     		cmp	r3, r2
+ 1109 02ac 26D0     		beq	.L44
+ 312:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 1110              		.loc 1 312 8 discriminator 10 view .LVU339
+ARM GAS  /tmp/ccsCIWLP.s 			page 38
+
+
+ 1111 02ae 1832     		adds	r2, r2, #24
+ 1112 02b0 9342     		cmp	r3, r2
+ 1113 02b2 23D0     		beq	.L44
+ 312:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 1114              		.loc 1 312 8 discriminator 11 view .LVU340
+ 1115 02b4 1832     		adds	r2, r2, #24
+ 1116 02b6 9342     		cmp	r3, r2
+ 1117 02b8 20D0     		beq	.L44
+ 312:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 1118              		.loc 1 312 8 discriminator 12 view .LVU341
+ 1119 02ba 1832     		adds	r2, r2, #24
+ 1120 02bc 9342     		cmp	r3, r2
+ 1121 02be 1DD0     		beq	.L44
+ 312:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 1122              		.loc 1 312 8 discriminator 13 view .LVU342
+ 1123 02c0 1832     		adds	r2, r2, #24
+ 1124 02c2 9342     		cmp	r3, r2
+ 1125 02c4 1AD0     		beq	.L44
+ 312:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 1126              		.loc 1 312 8 discriminator 14 view .LVU343
+ 1127 02c6 1832     		adds	r2, r2, #24
+ 1128 02c8 9342     		cmp	r3, r2
+ 1129 02ca 17D0     		beq	.L44
+ 312:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 1130              		.loc 1 312 8 discriminator 15 view .LVU344
+ 1131 02cc 394A     		ldr	r2, .L60+8
+ 1132 02ce 9342     		cmp	r3, r2
+ 1133 02d0 14D0     		beq	.L44
+ 312:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 1134              		.loc 1 312 8 discriminator 16 view .LVU345
+ 1135 02d2 1432     		adds	r2, r2, #20
+ 1136 02d4 9342     		cmp	r3, r2
+ 1137 02d6 11D0     		beq	.L44
+ 312:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 1138              		.loc 1 312 8 discriminator 17 view .LVU346
+ 1139 02d8 1432     		adds	r2, r2, #20
+ 1140 02da 9342     		cmp	r3, r2
+ 1141 02dc 0ED0     		beq	.L44
+ 312:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 1142              		.loc 1 312 8 discriminator 18 view .LVU347
+ 1143 02de 1432     		adds	r2, r2, #20
+ 1144 02e0 9342     		cmp	r3, r2
+ 1145 02e2 0BD0     		beq	.L44
+ 312:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 1146              		.loc 1 312 8 discriminator 19 view .LVU348
+ 1147 02e4 1432     		adds	r2, r2, #20
+ 1148 02e6 9342     		cmp	r3, r2
+ 1149 02e8 08D0     		beq	.L44
+ 312:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 1150              		.loc 1 312 8 discriminator 20 view .LVU349
+ 1151 02ea 1432     		adds	r2, r2, #20
+ 1152 02ec 9342     		cmp	r3, r2
+ 1153 02ee 05D0     		beq	.L44
+ 312:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 1154              		.loc 1 312 8 discriminator 21 view .LVU350
+ 1155 02f0 1432     		adds	r2, r2, #20
+ 1156 02f2 9342     		cmp	r3, r2
+ARM GAS  /tmp/ccsCIWLP.s 			page 39
+
+
+ 1157 02f4 02D0     		beq	.L44
+ 312:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 1158              		.loc 1 312 8 discriminator 22 view .LVU351
+ 1159 02f6 1432     		adds	r2, r2, #20
+ 1160 02f8 9342     		cmp	r3, r2
+ 1161 02fa 0ED1     		bne	.L45
+ 1162              	.L44:
+ 315:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       {
+ 1163              		.loc 1 315 7 is_stmt 1 view .LVU352
+ 315:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       {
+ 1164              		.loc 1 315 15 is_stmt 0 view .LVU353
+ 1165 02fc 236E     		ldr	r3, [r4, #96]
+ 315:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       {
+ 1166              		.loc 1 315 30 view .LVU354
+ 1167 02fe 1A68     		ldr	r2, [r3]
+ 315:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       {
+ 1168              		.loc 1 315 9 view .LVU355
+ 1169 0300 12F4803F 		tst	r2, #65536
+ 1170 0304 03D0     		beq	.L46
+ 318:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       }
+ 1171              		.loc 1 318 9 is_stmt 1 view .LVU356
+ 318:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       }
+ 1172              		.loc 1 318 28 is_stmt 0 view .LVU357
+ 1173 0306 1A68     		ldr	r2, [r3]
+ 318:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       }
+ 1174              		.loc 1 318 34 view .LVU358
+ 1175 0308 42F48072 		orr	r2, r2, #256
+ 1176 030c 1A60     		str	r2, [r3]
+ 1177              	.L46:
+ 321:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       {
+ 1178              		.loc 1 321 7 is_stmt 1 view .LVU359
+ 321:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       {
+ 1179              		.loc 1 321 14 is_stmt 0 view .LVU360
+ 1180 030e E36E     		ldr	r3, [r4, #108]
+ 321:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       {
+ 1181              		.loc 1 321 9 view .LVU361
+ 1182 0310 1BB1     		cbz	r3, .L45
+ 325:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       }
+ 1183              		.loc 1 325 9 is_stmt 1 view .LVU362
+ 325:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       }
+ 1184              		.loc 1 325 31 is_stmt 0 view .LVU363
+ 1185 0312 1A68     		ldr	r2, [r3]
+ 325:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       }
+ 1186              		.loc 1 325 38 view .LVU364
+ 1187 0314 42F48072 		orr	r2, r2, #256
+ 1188 0318 1A60     		str	r2, [r3]
+ 1189              	.L45:
+ 330:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   }
+ 1190              		.loc 1 330 5 is_stmt 1 view .LVU365
+ 1191 031a 2368     		ldr	r3, [r4]
+ 1192 031c 2349     		ldr	r1, .L60
+ 1193 031e 244A     		ldr	r2, .L60+4
+ 1194 0320 9342     		cmp	r3, r2
+ 1195 0322 18BF     		it	ne
+ 1196 0324 8B42     		cmpne	r3, r1
+ 1197 0326 39D0     		beq	.L47
+ 330:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   }
+ARM GAS  /tmp/ccsCIWLP.s 			page 40
+
+
+ 1198              		.loc 1 330 5 is_stmt 0 discriminator 1 view .LVU366
+ 1199 0328 1832     		adds	r2, r2, #24
+ 1200 032a 9342     		cmp	r3, r2
+ 1201 032c 36D0     		beq	.L47
+ 330:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   }
+ 1202              		.loc 1 330 5 discriminator 2 view .LVU367
+ 1203 032e 1832     		adds	r2, r2, #24
+ 1204 0330 9342     		cmp	r3, r2
+ 1205 0332 33D0     		beq	.L47
+ 330:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   }
+ 1206              		.loc 1 330 5 discriminator 3 view .LVU368
+ 1207 0334 1832     		adds	r2, r2, #24
+ 1208 0336 9342     		cmp	r3, r2
+ 1209 0338 30D0     		beq	.L47
+ 330:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   }
+ 1210              		.loc 1 330 5 discriminator 4 view .LVU369
+ 1211 033a 1832     		adds	r2, r2, #24
+ 1212 033c 9342     		cmp	r3, r2
+ 1213 033e 2DD0     		beq	.L47
+ 330:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   }
+ 1214              		.loc 1 330 5 discriminator 5 view .LVU370
+ 1215 0340 1832     		adds	r2, r2, #24
+ 1216 0342 9342     		cmp	r3, r2
+ 1217 0344 2AD0     		beq	.L47
+ 330:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   }
+ 1218              		.loc 1 330 5 discriminator 6 view .LVU371
+ 1219 0346 1832     		adds	r2, r2, #24
+ 1220 0348 9342     		cmp	r3, r2
+ 1221 034a 27D0     		beq	.L47
+ 330:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   }
+ 1222              		.loc 1 330 5 discriminator 7 view .LVU372
+ 1223 034c 02F55672 		add	r2, r2, #856
+ 1224 0350 9342     		cmp	r3, r2
+ 1225 0352 23D0     		beq	.L47
+ 330:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   }
+ 1226              		.loc 1 330 5 discriminator 8 view .LVU373
+ 1227 0354 1832     		adds	r2, r2, #24
+ 1228 0356 9342     		cmp	r3, r2
+ 1229 0358 20D0     		beq	.L47
+ 330:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   }
+ 1230              		.loc 1 330 5 discriminator 9 view .LVU374
+ 1231 035a 1832     		adds	r2, r2, #24
+ 1232 035c 9342     		cmp	r3, r2
+ 1233 035e 1DD0     		beq	.L47
+ 330:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   }
+ 1234              		.loc 1 330 5 discriminator 10 view .LVU375
+ 1235 0360 1832     		adds	r2, r2, #24
+ 1236 0362 9342     		cmp	r3, r2
+ 1237 0364 1AD0     		beq	.L47
+ 330:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   }
+ 1238              		.loc 1 330 5 discriminator 11 view .LVU376
+ 1239 0366 1832     		adds	r2, r2, #24
+ 1240 0368 9342     		cmp	r3, r2
+ 1241 036a 17D0     		beq	.L47
+ 330:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   }
+ 1242              		.loc 1 330 5 discriminator 12 view .LVU377
+ 1243 036c 1832     		adds	r2, r2, #24
+ARM GAS  /tmp/ccsCIWLP.s 			page 41
+
+
+ 1244 036e 9342     		cmp	r3, r2
+ 1245 0370 14D0     		beq	.L47
+ 330:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   }
+ 1246              		.loc 1 330 5 discriminator 13 view .LVU378
+ 1247 0372 1832     		adds	r2, r2, #24
+ 1248 0374 9342     		cmp	r3, r2
+ 1249 0376 11D0     		beq	.L47
+ 330:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   }
+ 1250              		.loc 1 330 5 discriminator 14 view .LVU379
+ 1251 0378 1832     		adds	r2, r2, #24
+ 1252 037a 9342     		cmp	r3, r2
+ 1253 037c 0ED0     		beq	.L47
+ 330:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   }
+ 1254              		.loc 1 330 5 discriminator 16 view .LVU380
+ 1255 037e 1A68     		ldr	r2, [r3]
+ 1256 0380 42F00102 		orr	r2, r2, #1
+ 1257 0384 1A60     		str	r2, [r3]
+ 1258 0386 0DE0     		b	.L49
+ 1259              	.L57:
+ 294:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       {
+ 1260              		.loc 1 294 55 discriminator 1 view .LVU381
+ 1261 0388 A36C     		ldr	r3, [r4, #72]
+ 294:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       {
+ 1262              		.loc 1 294 47 discriminator 1 view .LVU382
+ 1263 038a 002B     		cmp	r3, #0
+ 1264 038c 7FF467AF 		bne	.L42
+ 1265 0390 6AE7     		b	.L43
+ 1266              	.L56:
+ 305:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       {
+ 1267              		.loc 1 305 55 discriminator 1 view .LVU383
+ 1268 0392 A36C     		ldr	r3, [r4, #72]
+ 305:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       {
+ 1269              		.loc 1 305 47 discriminator 1 view .LVU384
+ 1270 0394 002B     		cmp	r3, #0
+ 1271 0396 7FF446AF 		bne	.L40
+ 1272 039a 65E7     		b	.L43
+ 1273              	.L47:
+ 330:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   }
+ 1274              		.loc 1 330 5 discriminator 15 view .LVU385
+ 1275 039c 1A68     		ldr	r2, [r3]
+ 1276 039e 42F00102 		orr	r2, r2, #1
+ 1277 03a2 1A60     		str	r2, [r3]
+ 1278              	.L49:
+ 219:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   __IO uint32_t *ifcRegister_Base; /* DMA Stream Interrupt Clear register */
+ 1279              		.loc 1 219 21 view .LVU386
+ 1280 03a4 0020     		movs	r0, #0
+ 1281 03a6 40E6     		b	.L33
+ 1282              	.LVL45:
+ 1283              	.L51:
+ 234:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 1284              		.loc 1 234 3 discriminator 1 view .LVU387
+ 1285 03a8 0220     		movs	r0, #2
+ 1286 03aa 3EE6     		b	.L33
+ 1287              	.L61:
+ 1288              		.align	2
+ 1289              	.L60:
+ 1290 03ac 10000240 		.word	1073872912
+ARM GAS  /tmp/ccsCIWLP.s 			page 42
+
+
+ 1291 03b0 28000240 		.word	1073872936
+ 1292 03b4 08540258 		.word	1476547592
+ 1293              		.cfi_endproc
+ 1294              	.LFE147:
+ 1296              		.section	.text.HAL_DMAEx_ChangeMemory,"ax",%progbits
+ 1297              		.align	1
+ 1298              		.global	HAL_DMAEx_ChangeMemory
+ 1299              		.syntax unified
+ 1300              		.thumb
+ 1301              		.thumb_func
+ 1303              	HAL_DMAEx_ChangeMemory:
+ 1304              	.LVL46:
+ 1305              	.LFB148:
+ 358:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   if(IS_DMA_STREAM_INSTANCE(hdma->Instance) != 0U) /* DMA1 or DMA2 instance */
+ 1306              		.loc 1 358 1 is_stmt 1 view -0
+ 1307              		.cfi_startproc
+ 1308              		@ args = 0, pretend = 0, frame = 0
+ 1309              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1310              		@ link register save eliminated.
+ 358:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   if(IS_DMA_STREAM_INSTANCE(hdma->Instance) != 0U) /* DMA1 or DMA2 instance */
+ 1311              		.loc 1 358 1 is_stmt 0 view .LVU389
+ 1312 0000 8C46     		mov	ip, r1
+ 1313 0002 1146     		mov	r1, r2
+ 1314              	.LVL47:
+ 359:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   {
+ 1315              		.loc 1 359 3 is_stmt 1 view .LVU390
+ 359:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   {
+ 1316              		.loc 1 359 6 is_stmt 0 view .LVU391
+ 1317 0004 0368     		ldr	r3, [r0]
+ 1318 0006 204A     		ldr	r2, .L69
+ 1319              	.LVL48:
+ 359:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   {
+ 1320              		.loc 1 359 6 view .LVU392
+ 1321 0008 2048     		ldr	r0, .L69+4
+ 1322              	.LVL49:
+ 359:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   {
+ 1323              		.loc 1 359 6 view .LVU393
+ 1324 000a 8342     		cmp	r3, r0
+ 1325 000c 18BF     		it	ne
+ 1326 000e 9342     		cmpne	r3, r2
+ 1327 0010 2ED0     		beq	.L63
+ 359:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   {
+ 1328              		.loc 1 359 6 discriminator 1 view .LVU394
+ 1329 0012 3032     		adds	r2, r2, #48
+ 1330 0014 9342     		cmp	r3, r2
+ 1331 0016 2BD0     		beq	.L63
+ 359:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   {
+ 1332              		.loc 1 359 6 discriminator 2 view .LVU395
+ 1333 0018 1832     		adds	r2, r2, #24
+ 1334 001a 9342     		cmp	r3, r2
+ 1335 001c 28D0     		beq	.L63
+ 359:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   {
+ 1336              		.loc 1 359 6 discriminator 3 view .LVU396
+ 1337 001e 1832     		adds	r2, r2, #24
+ 1338 0020 9342     		cmp	r3, r2
+ 1339 0022 25D0     		beq	.L63
+ 359:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   {
+ARM GAS  /tmp/ccsCIWLP.s 			page 43
+
+
+ 1340              		.loc 1 359 6 discriminator 4 view .LVU397
+ 1341 0024 1832     		adds	r2, r2, #24
+ 1342 0026 9342     		cmp	r3, r2
+ 1343 0028 22D0     		beq	.L63
+ 359:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   {
+ 1344              		.loc 1 359 6 discriminator 5 view .LVU398
+ 1345 002a 1832     		adds	r2, r2, #24
+ 1346 002c 9342     		cmp	r3, r2
+ 1347 002e 1FD0     		beq	.L63
+ 359:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   {
+ 1348              		.loc 1 359 6 discriminator 6 view .LVU399
+ 1349 0030 1832     		adds	r2, r2, #24
+ 1350 0032 9342     		cmp	r3, r2
+ 1351 0034 1CD0     		beq	.L63
+ 359:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   {
+ 1352              		.loc 1 359 6 discriminator 7 view .LVU400
+ 1353 0036 02F55672 		add	r2, r2, #856
+ 1354 003a 9342     		cmp	r3, r2
+ 1355 003c 18D0     		beq	.L63
+ 359:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   {
+ 1356              		.loc 1 359 6 discriminator 8 view .LVU401
+ 1357 003e 1832     		adds	r2, r2, #24
+ 1358 0040 9342     		cmp	r3, r2
+ 1359 0042 15D0     		beq	.L63
+ 359:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   {
+ 1360              		.loc 1 359 6 discriminator 9 view .LVU402
+ 1361 0044 1832     		adds	r2, r2, #24
+ 1362 0046 9342     		cmp	r3, r2
+ 1363 0048 12D0     		beq	.L63
+ 359:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   {
+ 1364              		.loc 1 359 6 discriminator 10 view .LVU403
+ 1365 004a 1832     		adds	r2, r2, #24
+ 1366 004c 9342     		cmp	r3, r2
+ 1367 004e 0FD0     		beq	.L63
+ 359:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   {
+ 1368              		.loc 1 359 6 discriminator 11 view .LVU404
+ 1369 0050 1832     		adds	r2, r2, #24
+ 1370 0052 9342     		cmp	r3, r2
+ 1371 0054 0CD0     		beq	.L63
+ 359:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   {
+ 1372              		.loc 1 359 6 discriminator 12 view .LVU405
+ 1373 0056 1832     		adds	r2, r2, #24
+ 1374 0058 9342     		cmp	r3, r2
+ 1375 005a 09D0     		beq	.L63
+ 359:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   {
+ 1376              		.loc 1 359 6 discriminator 13 view .LVU406
+ 1377 005c 1832     		adds	r2, r2, #24
+ 1378 005e 9342     		cmp	r3, r2
+ 1379 0060 06D0     		beq	.L63
+ 359:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   {
+ 1380              		.loc 1 359 6 discriminator 14 view .LVU407
+ 1381 0062 1832     		adds	r2, r2, #24
+ 1382 0064 9342     		cmp	r3, r2
+ 1383 0066 03D0     		beq	.L63
+ 374:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 1384              		.loc 1 374 5 is_stmt 1 view .LVU408
+ 374:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ARM GAS  /tmp/ccsCIWLP.s 			page 44
+
+
+ 1385              		.loc 1 374 7 is_stmt 0 view .LVU409
+ 1386 0068 51B1     		cbz	r1, .L64
+ 382:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     }
+ 1387              		.loc 1 382 7 is_stmt 1 view .LVU410
+ 382:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     }
+ 1388              		.loc 1 382 57 is_stmt 0 view .LVU411
+ 1389 006a C3F810C0 		str	ip, [r3, #16]
+ 1390 006e 02E0     		b	.L67
+ 1391              	.L63:
+ 361:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 1392              		.loc 1 361 5 is_stmt 1 view .LVU412
+ 361:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 1393              		.loc 1 361 7 is_stmt 0 view .LVU413
+ 1394 0070 19B9     		cbnz	r1, .L66
+ 364:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     }
+ 1395              		.loc 1 364 7 is_stmt 1 view .LVU414
+ 364:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     }
+ 1396              		.loc 1 364 54 is_stmt 0 view .LVU415
+ 1397 0072 C3F80CC0 		str	ip, [r3, #12]
+ 1398              	.L67:
+ 386:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** }
+ 1399              		.loc 1 386 3 is_stmt 1 view .LVU416
+ 387:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 1400              		.loc 1 387 1 is_stmt 0 view .LVU417
+ 1401 0076 0020     		movs	r0, #0
+ 1402 0078 7047     		bx	lr
+ 1403              	.L66:
+ 369:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     }
+ 1404              		.loc 1 369 7 is_stmt 1 view .LVU418
+ 369:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     }
+ 1405              		.loc 1 369 54 is_stmt 0 view .LVU419
+ 1406 007a C3F810C0 		str	ip, [r3, #16]
+ 1407 007e FAE7     		b	.L67
+ 1408              	.L64:
+ 377:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     }
+ 1409              		.loc 1 377 7 is_stmt 1 view .LVU420
+ 377:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     }
+ 1410              		.loc 1 377 57 is_stmt 0 view .LVU421
+ 1411 0080 C3F80CC0 		str	ip, [r3, #12]
+ 1412 0084 F7E7     		b	.L67
+ 1413              	.L70:
+ 1414 0086 00BF     		.align	2
+ 1415              	.L69:
+ 1416 0088 10000240 		.word	1073872912
+ 1417 008c 28000240 		.word	1073872936
+ 1418              		.cfi_endproc
+ 1419              	.LFE148:
+ 1421              		.section	.text.HAL_DMAEx_ConfigMuxSync,"ax",%progbits
+ 1422              		.align	1
+ 1423              		.global	HAL_DMAEx_ConfigMuxSync
+ 1424              		.syntax unified
+ 1425              		.thumb
+ 1426              		.thumb_func
+ 1428              	HAL_DMAEx_ConfigMuxSync:
+ 1429              	.LVL50:
+ 1430              	.LFB149:
+ 397:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   uint32_t syncSignalID = 0;
+ARM GAS  /tmp/ccsCIWLP.s 			page 45
+
+
+ 1431              		.loc 1 397 1 is_stmt 1 view -0
+ 1432              		.cfi_startproc
+ 1433              		@ args = 0, pretend = 0, frame = 0
+ 1434              		@ frame_needed = 0, uses_anonymous_args = 0
+ 397:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   uint32_t syncSignalID = 0;
+ 1435              		.loc 1 397 1 is_stmt 0 view .LVU423
+ 1436 0000 00B5     		push	{lr}
+ 1437              		.cfi_def_cfa_offset 4
+ 1438              		.cfi_offset 14, -4
+ 398:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   uint32_t syncPolarity = 0;
+ 1439              		.loc 1 398 3 is_stmt 1 view .LVU424
+ 1440              	.LVL51:
+ 399:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 1441              		.loc 1 399 3 view .LVU425
+ 402:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   assert_param(IS_DMAMUX_SYNC_STATE(pSyncConfig->SyncEnable));
+ 1442              		.loc 1 402 3 view .LVU426
+ 403:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   assert_param(IS_DMAMUX_SYNC_EVENT(pSyncConfig->EventEnable));
+ 1443              		.loc 1 403 3 view .LVU427
+ 404:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   assert_param(IS_DMAMUX_SYNC_REQUEST_NUMBER(pSyncConfig->RequestNumber));
+ 1444              		.loc 1 404 3 view .LVU428
+ 405:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 1445              		.loc 1 405 3 view .LVU429
+ 407:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   {
+ 1446              		.loc 1 407 3 view .LVU430
+ 407:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   {
+ 1447              		.loc 1 407 17 is_stmt 0 view .LVU431
+ 1448 0002 0B7A     		ldrb	r3, [r1, #8]	@ zero_extendqisi2
+ 407:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   {
+ 1449              		.loc 1 407 5 view .LVU432
+ 1450 0004 012B     		cmp	r3, #1
+ 1451 0006 2BD0     		beq	.L78
+ 399:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 1452              		.loc 1 399 12 view .LVU433
+ 1453 0008 4FF0000C 		mov	ip, #0
+ 398:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   uint32_t syncPolarity = 0;
+ 1454              		.loc 1 398 12 view .LVU434
+ 1455 000c E646     		mov	lr, ip
+ 1456              	.LVL52:
+ 1457              	.L72:
+ 424:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   {
+ 1458              		.loc 1 424 3 is_stmt 1 view .LVU435
+ 424:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   {
+ 1459              		.loc 1 424 10 is_stmt 0 view .LVU436
+ 1460 000e 90F83530 		ldrb	r3, [r0, #53]	@ zero_extendqisi2
+ 424:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   {
+ 1461              		.loc 1 424 5 view .LVU437
+ 1462 0012 012B     		cmp	r3, #1
+ 1463 0014 29D1     		bne	.L73
+ 427:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 1464              		.loc 1 427 5 is_stmt 1 view .LVU438
+ 427:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 1465              		.loc 1 427 5 view .LVU439
+ 1466 0016 90F83430 		ldrb	r3, [r0, #52]	@ zero_extendqisi2
+ 1467 001a 012B     		cmp	r3, #1
+ 1468 001c 2AD0     		beq	.L76
+ 427:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 1469              		.loc 1 427 5 discriminator 2 view .LVU440
+ARM GAS  /tmp/ccsCIWLP.s 			page 46
+
+
+ 1470 001e 0123     		movs	r3, #1
+ 1471 0020 80F83430 		strb	r3, [r0, #52]
+ 427:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 1472              		.loc 1 427 5 discriminator 2 view .LVU441
+ 430:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 1473              		.loc 1 430 5 view .LVU442
+ 1474 0024 026E     		ldr	r2, [r0, #96]
+ 1475 0026 1368     		ldr	r3, [r2]
+ 1476 0028 23F48133 		bic	r3, r3, #66048
+ 1477 002c 1360     		str	r3, [r2]
+ 433:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****                (~DMAMUX_CxCR_DMAREQ_ID) , \
+ 1478              		.loc 1 433 5 view .LVU443
+ 1479 002e 036E     		ldr	r3, [r0, #96]
+ 1480 0030 1A68     		ldr	r2, [r3]
+ 1481 0032 D2B2     		uxtb	r2, r2
+ 1482 0034 CB68     		ldr	r3, [r1, #12]
+ 1483 0036 013B     		subs	r3, r3, #1
+ 1484 0038 DB04     		lsls	r3, r3, #19
+ 1485 003a 43EA0E63 		orr	r3, r3, lr, lsl #24
+ 1486 003e 43EA0C03 		orr	r3, r3, ip
+ 1487 0042 91F808C0 		ldrb	ip, [r1, #8]	@ zero_extendqisi2
+ 1488              	.LVL53:
+ 433:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****                (~DMAMUX_CxCR_DMAREQ_ID) , \
+ 1489              		.loc 1 433 5 is_stmt 0 view .LVU444
+ 1490 0046 43EA0C43 		orr	r3, r3, ip, lsl #16
+ 1491 004a 497A     		ldrb	r1, [r1, #9]	@ zero_extendqisi2
+ 1492              	.LVL54:
+ 433:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****                (~DMAMUX_CxCR_DMAREQ_ID) , \
+ 1493              		.loc 1 433 5 view .LVU445
+ 1494 004c 43EA4123 		orr	r3, r3, r1, lsl #9
+ 1495 0050 1343     		orrs	r3, r3, r2
+ 1496 0052 026E     		ldr	r2, [r0, #96]
+ 1497 0054 1360     		str	r3, [r2]
+ 441:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 1498              		.loc 1 441 5 is_stmt 1 view .LVU446
+ 441:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 1499              		.loc 1 441 5 view .LVU447
+ 1500 0056 0023     		movs	r3, #0
+ 1501 0058 80F83430 		strb	r3, [r0, #52]
+ 441:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 1502              		.loc 1 441 5 view .LVU448
+ 443:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   }
+ 1503              		.loc 1 443 5 view .LVU449
+ 443:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   }
+ 1504              		.loc 1 443 12 is_stmt 0 view .LVU450
+ 1505 005c 1846     		mov	r0, r3
+ 1506              	.LVL55:
+ 443:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   }
+ 1507              		.loc 1 443 12 view .LVU451
+ 1508 005e 08E0     		b	.L74
+ 1509              	.LVL56:
+ 1510              	.L78:
+ 409:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 1511              		.loc 1 409 5 is_stmt 1 view .LVU452
+ 411:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 1512              		.loc 1 411 5 view .LVU453
+ 413:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     }
+ARM GAS  /tmp/ccsCIWLP.s 			page 47
+
+
+ 1513              		.loc 1 413 7 view .LVU454
+ 417:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     }
+ 1514              		.loc 1 417 7 view .LVU455
+ 419:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     syncPolarity = pSyncConfig->SyncPolarity;
+ 1515              		.loc 1 419 5 view .LVU456
+ 419:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     syncPolarity = pSyncConfig->SyncPolarity;
+ 1516              		.loc 1 419 18 is_stmt 0 view .LVU457
+ 1517 0060 D1F800E0 		ldr	lr, [r1]
+ 1518              	.LVL57:
+ 420:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   }
+ 1519              		.loc 1 420 5 is_stmt 1 view .LVU458
+ 420:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   }
+ 1520              		.loc 1 420 18 is_stmt 0 view .LVU459
+ 1521 0064 D1F804C0 		ldr	ip, [r1, #4]
+ 1522              	.LVL58:
+ 420:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   }
+ 1523              		.loc 1 420 18 view .LVU460
+ 1524 0068 D1E7     		b	.L72
+ 1525              	.L73:
+ 448:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 1526              		.loc 1 448 5 is_stmt 1 view .LVU461
+ 448:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 1527              		.loc 1 448 21 is_stmt 0 view .LVU462
+ 1528 006a 4FF40063 		mov	r3, #2048
+ 1529 006e 4365     		str	r3, [r0, #84]
+ 451:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   }
+ 1530              		.loc 1 451 5 is_stmt 1 view .LVU463
+ 451:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   }
+ 1531              		.loc 1 451 12 is_stmt 0 view .LVU464
+ 1532 0070 0120     		movs	r0, #1
+ 1533              	.LVL59:
+ 1534              	.L74:
+ 453:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 1535              		.loc 1 453 1 view .LVU465
+ 1536 0072 00BD     		pop	{pc}
+ 1537              	.LVL60:
+ 1538              	.L76:
+ 427:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 1539              		.loc 1 427 5 discriminator 1 view .LVU466
+ 1540 0074 0220     		movs	r0, #2
+ 1541              	.LVL61:
+ 427:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 1542              		.loc 1 427 5 discriminator 1 view .LVU467
+ 1543 0076 FCE7     		b	.L74
+ 1544              		.cfi_endproc
+ 1545              	.LFE149:
+ 1547              		.section	.text.HAL_DMAEx_ConfigMuxRequestGenerator,"ax",%progbits
+ 1548              		.align	1
+ 1549              		.global	HAL_DMAEx_ConfigMuxRequestGenerator
+ 1550              		.syntax unified
+ 1551              		.thumb
+ 1552              		.thumb_func
+ 1554              	HAL_DMAEx_ConfigMuxRequestGenerator:
+ 1555              	.LVL62:
+ 1556              	.LFB150:
+ 465:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   HAL_StatusTypeDef status;
+ 1557              		.loc 1 465 1 is_stmt 1 view -0
+ARM GAS  /tmp/ccsCIWLP.s 			page 48
+
+
+ 1558              		.cfi_startproc
+ 1559              		@ args = 0, pretend = 0, frame = 0
+ 1560              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1561              		@ link register save eliminated.
+ 466:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   HAL_DMA_StateTypeDef temp_state = hdma->State;
+ 1562              		.loc 1 466 3 view .LVU469
+ 467:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 1563              		.loc 1 467 3 view .LVU470
+ 467:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 1564              		.loc 1 467 24 is_stmt 0 view .LVU471
+ 1565 0000 90F835C0 		ldrb	ip, [r0, #53]	@ zero_extendqisi2
+ 1566              	.LVL63:
+ 470:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 1567              		.loc 1 470 3 is_stmt 1 view .LVU472
+ 472:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   {
+ 1568              		.loc 1 472 3 view .LVU473
+ 474:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   }
+ 1569              		.loc 1 474 5 view .LVU474
+ 478:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   }
+ 1570              		.loc 1 478 5 view .LVU475
+ 482:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   assert_param(IS_DMAMUX_REQUEST_GEN_REQUEST_NUMBER(pRequestGeneratorConfig->RequestNumber));
+ 1571              		.loc 1 482 3 view .LVU476
+ 483:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 1572              		.loc 1 483 3 view .LVU477
+ 488:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   {
+ 1573              		.loc 1 488 3 view .LVU478
+ 488:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   {
+ 1574              		.loc 1 488 10 is_stmt 0 view .LVU479
+ 1575 0004 C36E     		ldr	r3, [r0, #108]
+ 488:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   {
+ 1576              		.loc 1 488 5 view .LVU480
+ 1577 0006 5BB1     		cbz	r3, .L89
+ 496:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   {
+ 1578              		.loc 1 496 8 is_stmt 1 view .LVU481
+ 496:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   {
+ 1579              		.loc 1 496 35 is_stmt 0 view .LVU482
+ 1580 0008 1A68     		ldr	r2, [r3]
+ 496:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   {
+ 1581              		.loc 1 496 10 view .LVU483
+ 1582 000a 12F4803F 		tst	r2, #65536
+ 1583 000e 02D1     		bne	.L82
+ 496:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   {
+ 1584              		.loc 1 496 68 discriminator 1 view .LVU484
+ 1585 0010 BCF1010F 		cmp	ip, #1
+ 1586 0014 07D0     		beq	.L90
+ 1587              	.L82:
+ 515:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 1588              		.loc 1 515 5 is_stmt 1 view .LVU485
+ 515:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 1589              		.loc 1 515 21 is_stmt 0 view .LVU486
+ 1590 0016 4FF40063 		mov	r3, #2048
+ 1591 001a 4365     		str	r3, [r0, #84]
+ 518:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   }
+ 1592              		.loc 1 518 5 is_stmt 1 view .LVU487
+ 1593              	.LVL64:
+ 1594              	.L81:
+ 521:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** }
+ARM GAS  /tmp/ccsCIWLP.s 			page 49
+
+
+ 1595              		.loc 1 521 10 is_stmt 0 view .LVU488
+ 1596 001c 0120     		movs	r0, #1
+ 1597              	.LVL65:
+ 521:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** }
+ 1598              		.loc 1 521 10 view .LVU489
+ 1599 001e 7047     		bx	lr
+ 1600              	.LVL66:
+ 1601              	.L89:
+ 491:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 1602              		.loc 1 491 5 is_stmt 1 view .LVU490
+ 491:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 1603              		.loc 1 491 21 is_stmt 0 view .LVU491
+ 1604 0020 4023     		movs	r3, #64
+ 1605 0022 4365     		str	r3, [r0, #84]
+ 494:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   }
+ 1606              		.loc 1 494 5 is_stmt 1 view .LVU492
+ 1607              	.LVL67:
+ 494:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   }
+ 1608              		.loc 1 494 5 is_stmt 0 view .LVU493
+ 1609 0024 FAE7     		b	.L81
+ 1610              	.LVL68:
+ 1611              	.L90:
+ 501:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 1612              		.loc 1 501 5 is_stmt 1 view .LVU494
+ 501:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 1613              		.loc 1 501 5 view .LVU495
+ 1614 0026 90F83420 		ldrb	r2, [r0, #52]	@ zero_extendqisi2
+ 1615 002a 012A     		cmp	r2, #1
+ 1616 002c 12D0     		beq	.L84
+ 465:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   HAL_StatusTypeDef status;
+ 1617              		.loc 1 465 1 is_stmt 0 view .LVU496
+ 1618 002e 10B4     		push	{r4}
+ 1619              		.cfi_def_cfa_offset 4
+ 1620              		.cfi_offset 4, -4
+ 501:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 1621              		.loc 1 501 5 is_stmt 1 discriminator 2 view .LVU497
+ 1622 0030 0122     		movs	r2, #1
+ 1623 0032 80F83420 		strb	r2, [r0, #52]
+ 501:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 1624              		.loc 1 501 5 discriminator 2 view .LVU498
+ 504:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****                                   ((pRequestGeneratorConfig->RequestNumber - 1U) << DMAMUX_RGxCR_GN
+ 1625              		.loc 1 504 5 view .LVU499
+ 504:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****                                   ((pRequestGeneratorConfig->RequestNumber - 1U) << DMAMUX_RGxCR_GN
+ 1626              		.loc 1 504 59 is_stmt 0 view .LVU500
+ 1627 0036 0A68     		ldr	r2, [r1]
+ 505:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****                                   pRequestGeneratorConfig->Polarity;
+ 1628              		.loc 1 505 76 view .LVU501
+ 1629 0038 8C68     		ldr	r4, [r1, #8]
+ 1630 003a 04F1FF3C 		add	ip, r4, #-1
+ 1631              	.LVL69:
+ 504:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****                                   ((pRequestGeneratorConfig->RequestNumber - 1U) << DMAMUX_RGxCR_GN
+ 1632              		.loc 1 504 70 view .LVU502
+ 1633 003e 42EACC42 		orr	r2, r2, ip, lsl #19
+ 506:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     /* Process Locked */
+ 1634              		.loc 1 506 58 view .LVU503
+ 1635 0042 4968     		ldr	r1, [r1, #4]
+ 1636              	.LVL70:
+ARM GAS  /tmp/ccsCIWLP.s 			page 50
+
+
+ 505:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****                                   pRequestGeneratorConfig->Polarity;
+ 1637              		.loc 1 505 109 view .LVU504
+ 1638 0044 0A43     		orrs	r2, r2, r1
+ 504:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****                                   ((pRequestGeneratorConfig->RequestNumber - 1U) << DMAMUX_RGxCR_GN
+ 1639              		.loc 1 504 34 view .LVU505
+ 1640 0046 1A60     		str	r2, [r3]
+ 508:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 1641              		.loc 1 508 5 is_stmt 1 view .LVU506
+ 508:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 1642              		.loc 1 508 5 view .LVU507
+ 1643 0048 0023     		movs	r3, #0
+ 1644 004a 80F83430 		strb	r3, [r0, #52]
+ 508:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 1645              		.loc 1 508 5 view .LVU508
+ 510:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   }
+ 1646              		.loc 1 510 5 view .LVU509
+ 510:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   }
+ 1647              		.loc 1 510 12 is_stmt 0 view .LVU510
+ 1648 004e 1846     		mov	r0, r3
+ 1649              	.LVL71:
+ 522:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 1650              		.loc 1 522 1 view .LVU511
+ 1651 0050 10BC     		pop	{r4}
+ 1652              		.cfi_restore 4
+ 1653              		.cfi_def_cfa_offset 0
+ 1654 0052 7047     		bx	lr
+ 1655              	.LVL72:
+ 1656              	.L84:
+ 501:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 1657              		.loc 1 501 5 discriminator 1 view .LVU512
+ 1658 0054 0220     		movs	r0, #2
+ 1659              	.LVL73:
+ 522:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 1660              		.loc 1 522 1 view .LVU513
+ 1661 0056 7047     		bx	lr
+ 1662              		.cfi_endproc
+ 1663              	.LFE150:
+ 1665              		.section	.text.HAL_DMAEx_EnableMuxRequestGenerator,"ax",%progbits
+ 1666              		.align	1
+ 1667              		.global	HAL_DMAEx_EnableMuxRequestGenerator
+ 1668              		.syntax unified
+ 1669              		.thumb
+ 1670              		.thumb_func
+ 1672              	HAL_DMAEx_EnableMuxRequestGenerator:
+ 1673              	.LVL74:
+ 1674              	.LFB151:
+ 531:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   /* Check the parameters */
+ 1675              		.loc 1 531 1 is_stmt 1 view -0
+ 1676              		.cfi_startproc
+ 1677              		@ args = 0, pretend = 0, frame = 0
+ 1678              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1679              		@ link register save eliminated.
+ 533:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 1680              		.loc 1 533 3 view .LVU515
+ 537:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   {
+ 1681              		.loc 1 537 3 view .LVU516
+ 537:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   {
+ARM GAS  /tmp/ccsCIWLP.s 			page 51
+
+
+ 1682              		.loc 1 537 11 is_stmt 0 view .LVU517
+ 1683 0000 90F83530 		ldrb	r3, [r0, #53]	@ zero_extendqisi2
+ 537:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   {
+ 1684              		.loc 1 537 5 view .LVU518
+ 1685 0004 3BB1     		cbz	r3, .L92
+ 537:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   {
+ 1686              		.loc 1 537 51 discriminator 1 view .LVU519
+ 1687 0006 C36E     		ldr	r3, [r0, #108]
+ 537:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   {
+ 1688              		.loc 1 537 43 discriminator 1 view .LVU520
+ 1689 0008 2BB1     		cbz	r3, .L92
+ 540:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 1690              		.loc 1 540 5 is_stmt 1 view .LVU521
+ 540:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 1691              		.loc 1 540 27 is_stmt 0 view .LVU522
+ 1692 000a 1A68     		ldr	r2, [r3]
+ 540:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 1693              		.loc 1 540 34 view .LVU523
+ 1694 000c 42F48032 		orr	r2, r2, #65536
+ 1695 0010 1A60     		str	r2, [r3]
+ 542:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****  }
+ 1696              		.loc 1 542 4 is_stmt 1 view .LVU524
+ 542:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****  }
+ 1697              		.loc 1 542 11 is_stmt 0 view .LVU525
+ 1698 0012 0020     		movs	r0, #0
+ 1699              	.LVL75:
+ 548:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 1700              		.loc 1 548 1 view .LVU526
+ 1701 0014 7047     		bx	lr
+ 1702              	.LVL76:
+ 1703              	.L92:
+ 546:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****  }
+ 1704              		.loc 1 546 11 view .LVU527
+ 1705 0016 0120     		movs	r0, #1
+ 1706              	.LVL77:
+ 546:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****  }
+ 1707              		.loc 1 546 11 view .LVU528
+ 1708 0018 7047     		bx	lr
+ 1709              		.cfi_endproc
+ 1710              	.LFE151:
+ 1712              		.section	.text.HAL_DMAEx_DisableMuxRequestGenerator,"ax",%progbits
+ 1713              		.align	1
+ 1714              		.global	HAL_DMAEx_DisableMuxRequestGenerator
+ 1715              		.syntax unified
+ 1716              		.thumb
+ 1717              		.thumb_func
+ 1719              	HAL_DMAEx_DisableMuxRequestGenerator:
+ 1720              	.LVL78:
+ 1721              	.LFB152:
+ 557:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   /* Check the parameters */
+ 1722              		.loc 1 557 1 is_stmt 1 view -0
+ 1723              		.cfi_startproc
+ 1724              		@ args = 0, pretend = 0, frame = 0
+ 1725              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1726              		@ link register save eliminated.
+ 559:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 1727              		.loc 1 559 3 view .LVU530
+ARM GAS  /tmp/ccsCIWLP.s 			page 52
+
+
+ 563:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   {
+ 1728              		.loc 1 563 3 view .LVU531
+ 563:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   {
+ 1729              		.loc 1 563 11 is_stmt 0 view .LVU532
+ 1730 0000 90F83530 		ldrb	r3, [r0, #53]	@ zero_extendqisi2
+ 563:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   {
+ 1731              		.loc 1 563 5 view .LVU533
+ 1732 0004 3BB1     		cbz	r3, .L96
+ 563:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   {
+ 1733              		.loc 1 563 51 discriminator 1 view .LVU534
+ 1734 0006 C36E     		ldr	r3, [r0, #108]
+ 563:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   {
+ 1735              		.loc 1 563 43 discriminator 1 view .LVU535
+ 1736 0008 2BB1     		cbz	r3, .L96
+ 566:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 1737              		.loc 1 566 5 is_stmt 1 view .LVU536
+ 566:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 1738              		.loc 1 566 27 is_stmt 0 view .LVU537
+ 1739 000a 1A68     		ldr	r2, [r3]
+ 566:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 1740              		.loc 1 566 34 view .LVU538
+ 1741 000c 22F48032 		bic	r2, r2, #65536
+ 1742 0010 1A60     		str	r2, [r3]
+ 568:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****  }
+ 1743              		.loc 1 568 4 is_stmt 1 view .LVU539
+ 568:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****  }
+ 1744              		.loc 1 568 11 is_stmt 0 view .LVU540
+ 1745 0012 0020     		movs	r0, #0
+ 1746              	.LVL79:
+ 574:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 1747              		.loc 1 574 1 view .LVU541
+ 1748 0014 7047     		bx	lr
+ 1749              	.LVL80:
+ 1750              	.L96:
+ 572:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****  }
+ 1751              		.loc 1 572 11 view .LVU542
+ 1752 0016 0120     		movs	r0, #1
+ 1753              	.LVL81:
+ 572:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****  }
+ 1754              		.loc 1 572 11 view .LVU543
+ 1755 0018 7047     		bx	lr
+ 1756              		.cfi_endproc
+ 1757              	.LFE152:
+ 1759              		.section	.text.HAL_DMAEx_MUX_IRQHandler,"ax",%progbits
+ 1760              		.align	1
+ 1761              		.global	HAL_DMAEx_MUX_IRQHandler
+ 1762              		.syntax unified
+ 1763              		.thumb
+ 1764              		.thumb_func
+ 1766              	HAL_DMAEx_MUX_IRQHandler:
+ 1767              	.LVL82:
+ 1768              	.LFB153:
+ 583:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   /* Check for DMAMUX Synchronization overrun */
+ 1769              		.loc 1 583 1 is_stmt 1 view -0
+ 1770              		.cfi_startproc
+ 1771              		@ args = 0, pretend = 0, frame = 0
+ 1772              		@ frame_needed = 0, uses_anonymous_args = 0
+ARM GAS  /tmp/ccsCIWLP.s 			page 53
+
+
+ 583:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   /* Check for DMAMUX Synchronization overrun */
+ 1773              		.loc 1 583 1 is_stmt 0 view .LVU545
+ 1774 0000 10B5     		push	{r4, lr}
+ 1775              		.cfi_def_cfa_offset 8
+ 1776              		.cfi_offset 4, -8
+ 1777              		.cfi_offset 14, -4
+ 1778 0002 0446     		mov	r4, r0
+ 585:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   {
+ 1779              		.loc 1 585 3 is_stmt 1 view .LVU546
+ 585:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   {
+ 1780              		.loc 1 585 11 is_stmt 0 view .LVU547
+ 1781 0004 436E     		ldr	r3, [r0, #100]
+ 585:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   {
+ 1782              		.loc 1 585 32 view .LVU548
+ 1783 0006 1A68     		ldr	r2, [r3]
+ 585:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   {
+ 1784              		.loc 1 585 44 view .LVU549
+ 1785 0008 836E     		ldr	r3, [r0, #104]
+ 585:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   {
+ 1786              		.loc 1 585 5 view .LVU550
+ 1787 000a 1A42     		tst	r2, r3
+ 1788 000c 0ED0     		beq	.L100
+ 588:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 1789              		.loc 1 588 5 is_stmt 1 view .LVU551
+ 588:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 1790              		.loc 1 588 9 is_stmt 0 view .LVU552
+ 1791 000e 026E     		ldr	r2, [r0, #96]
+ 588:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 1792              		.loc 1 588 24 view .LVU553
+ 1793 0010 1368     		ldr	r3, [r2]
+ 588:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 1794              		.loc 1 588 30 view .LVU554
+ 1795 0012 23F48073 		bic	r3, r3, #256
+ 1796 0016 1360     		str	r3, [r2]
+ 591:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 1797              		.loc 1 591 5 is_stmt 1 view .LVU555
+ 591:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 1798              		.loc 1 591 9 is_stmt 0 view .LVU556
+ 1799 0018 436E     		ldr	r3, [r0, #100]
+ 591:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 1800              		.loc 1 591 42 view .LVU557
+ 1801 001a 826E     		ldr	r2, [r0, #104]
+ 591:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 1802              		.loc 1 591 36 view .LVU558
+ 1803 001c 5A60     		str	r2, [r3, #4]
+ 594:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 1804              		.loc 1 594 5 is_stmt 1 view .LVU559
+ 594:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 1805              		.loc 1 594 9 is_stmt 0 view .LVU560
+ 1806 001e 436D     		ldr	r3, [r0, #84]
+ 594:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 1807              		.loc 1 594 21 view .LVU561
+ 1808 0020 43F40073 		orr	r3, r3, #512
+ 1809 0024 4365     		str	r3, [r0, #84]
+ 596:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 1810              		.loc 1 596 5 is_stmt 1 view .LVU562
+ 596:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ARM GAS  /tmp/ccsCIWLP.s 			page 54
+
+
+ 1811              		.loc 1 596 12 is_stmt 0 view .LVU563
+ 1812 0026 C36C     		ldr	r3, [r0, #76]
+ 596:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 1813              		.loc 1 596 7 view .LVU564
+ 1814 0028 03B1     		cbz	r3, .L100
+ 599:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     }
+ 1815              		.loc 1 599 7 is_stmt 1 view .LVU565
+ 1816 002a 9847     		blx	r3
+ 1817              	.LVL83:
+ 1818              	.L100:
+ 603:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   {
+ 1819              		.loc 1 603 3 view .LVU566
+ 603:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   {
+ 1820              		.loc 1 603 10 is_stmt 0 view .LVU567
+ 1821 002c E36E     		ldr	r3, [r4, #108]
+ 603:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****   {
+ 1822              		.loc 1 603 5 view .LVU568
+ 1823 002e 9BB1     		cbz	r3, .L99
+ 606:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 1824              		.loc 1 606 5 is_stmt 1 view .LVU569
+ 606:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 1825              		.loc 1 606 13 is_stmt 0 view .LVU570
+ 1826 0030 226F     		ldr	r2, [r4, #112]
+ 606:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 1827              		.loc 1 606 37 view .LVU571
+ 1828 0032 1168     		ldr	r1, [r2]
+ 606:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 1829              		.loc 1 606 50 view .LVU572
+ 1830 0034 626F     		ldr	r2, [r4, #116]
+ 606:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****     {
+ 1831              		.loc 1 606 7 view .LVU573
+ 1832 0036 1142     		tst	r1, r2
+ 1833 0038 0ED0     		beq	.L99
+ 609:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 1834              		.loc 1 609 7 is_stmt 1 view .LVU574
+ 609:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 1835              		.loc 1 609 29 is_stmt 0 view .LVU575
+ 1836 003a 1A68     		ldr	r2, [r3]
+ 609:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 1837              		.loc 1 609 36 view .LVU576
+ 1838 003c 22F48072 		bic	r2, r2, #256
+ 1839 0040 1A60     		str	r2, [r3]
+ 612:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 1840              		.loc 1 612 7 is_stmt 1 view .LVU577
+ 612:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 1841              		.loc 1 612 11 is_stmt 0 view .LVU578
+ 1842 0042 236F     		ldr	r3, [r4, #112]
+ 612:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 1843              		.loc 1 612 49 view .LVU579
+ 1844 0044 626F     		ldr	r2, [r4, #116]
+ 612:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 1845              		.loc 1 612 43 view .LVU580
+ 1846 0046 5A60     		str	r2, [r3, #4]
+ 615:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 1847              		.loc 1 615 7 is_stmt 1 view .LVU581
+ 615:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 1848              		.loc 1 615 11 is_stmt 0 view .LVU582
+ARM GAS  /tmp/ccsCIWLP.s 			page 55
+
+
+ 1849 0048 636D     		ldr	r3, [r4, #84]
+ 615:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 1850              		.loc 1 615 23 view .LVU583
+ 1851 004a 43F48063 		orr	r3, r3, #1024
+ 1852 004e 6365     		str	r3, [r4, #84]
+ 617:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       {
+ 1853              		.loc 1 617 7 is_stmt 1 view .LVU584
+ 617:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       {
+ 1854              		.loc 1 617 14 is_stmt 0 view .LVU585
+ 1855 0050 E36C     		ldr	r3, [r4, #76]
+ 617:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       {
+ 1856              		.loc 1 617 9 view .LVU586
+ 1857 0052 0BB1     		cbz	r3, .L99
+ 620:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c ****       }
+ 1858              		.loc 1 620 9 is_stmt 1 view .LVU587
+ 1859 0054 2046     		mov	r0, r4
+ 1860 0056 9847     		blx	r3
+ 1861              	.LVL84:
+ 1862              	.L99:
+ 624:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 1863              		.loc 1 624 1 is_stmt 0 view .LVU588
+ 1864 0058 10BD     		pop	{r4, pc}
+ 624:Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma_ex.c **** 
+ 1865              		.loc 1 624 1 view .LVU589
+ 1866              		.cfi_endproc
+ 1867              	.LFE153:
+ 1869              		.text
+ 1870              	.Letext0:
+ 1871              		.file 2 "/usr/arm-none-eabi/include/machine/_default_types.h"
+ 1872              		.file 3 "/usr/arm-none-eabi/include/sys/_stdint.h"
+ 1873              		.file 4 "Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h750xx.h"
+ 1874              		.file 5 "Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h7xx.h"
+ 1875              		.file 6 "Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_def.h"
+ 1876              		.file 7 "Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_dma.h"
+ 1877              		.file 8 "Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_dma_ex.h"
+ARM GAS  /tmp/ccsCIWLP.s 			page 56
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 stm32h7xx_hal_dma_ex.c
+     /tmp/ccsCIWLP.s:20     .text.DMA_MultiBufferSetConfig:00000000 $t
+     /tmp/ccsCIWLP.s:25     .text.DMA_MultiBufferSetConfig:00000000 DMA_MultiBufferSetConfig
+     /tmp/ccsCIWLP.s:183    .text.DMA_MultiBufferSetConfig:000000b0 $d
+     /tmp/ccsCIWLP.s:189    .text.HAL_DMAEx_MultiBufferStart:00000000 $t
+     /tmp/ccsCIWLP.s:195    .text.HAL_DMAEx_MultiBufferStart:00000000 HAL_DMAEx_MultiBufferStart
+     /tmp/ccsCIWLP.s:606    .text.HAL_DMAEx_MultiBufferStart:00000230 $d
+     /tmp/ccsCIWLP.s:613    .text.HAL_DMAEx_MultiBufferStart_IT:00000000 $t
+     /tmp/ccsCIWLP.s:619    .text.HAL_DMAEx_MultiBufferStart_IT:00000000 HAL_DMAEx_MultiBufferStart_IT
+     /tmp/ccsCIWLP.s:1032   .text.HAL_DMAEx_MultiBufferStart_IT:00000234 $d
+     /tmp/ccsCIWLP.s:1037   .text.HAL_DMAEx_MultiBufferStart_IT:00000240 $t
+     /tmp/ccsCIWLP.s:1290   .text.HAL_DMAEx_MultiBufferStart_IT:000003ac $d
+     /tmp/ccsCIWLP.s:1297   .text.HAL_DMAEx_ChangeMemory:00000000 $t
+     /tmp/ccsCIWLP.s:1303   .text.HAL_DMAEx_ChangeMemory:00000000 HAL_DMAEx_ChangeMemory
+     /tmp/ccsCIWLP.s:1416   .text.HAL_DMAEx_ChangeMemory:00000088 $d
+     /tmp/ccsCIWLP.s:1422   .text.HAL_DMAEx_ConfigMuxSync:00000000 $t
+     /tmp/ccsCIWLP.s:1428   .text.HAL_DMAEx_ConfigMuxSync:00000000 HAL_DMAEx_ConfigMuxSync
+     /tmp/ccsCIWLP.s:1548   .text.HAL_DMAEx_ConfigMuxRequestGenerator:00000000 $t
+     /tmp/ccsCIWLP.s:1554   .text.HAL_DMAEx_ConfigMuxRequestGenerator:00000000 HAL_DMAEx_ConfigMuxRequestGenerator
+     /tmp/ccsCIWLP.s:1666   .text.HAL_DMAEx_EnableMuxRequestGenerator:00000000 $t
+     /tmp/ccsCIWLP.s:1672   .text.HAL_DMAEx_EnableMuxRequestGenerator:00000000 HAL_DMAEx_EnableMuxRequestGenerator
+     /tmp/ccsCIWLP.s:1713   .text.HAL_DMAEx_DisableMuxRequestGenerator:00000000 $t
+     /tmp/ccsCIWLP.s:1719   .text.HAL_DMAEx_DisableMuxRequestGenerator:00000000 HAL_DMAEx_DisableMuxRequestGenerator
+     /tmp/ccsCIWLP.s:1760   .text.HAL_DMAEx_MUX_IRQHandler:00000000 $t
+     /tmp/ccsCIWLP.s:1766   .text.HAL_DMAEx_MUX_IRQHandler:00000000 HAL_DMAEx_MUX_IRQHandler
+
+NO UNDEFINED SYMBOLS
